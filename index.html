@@ -85,7 +85,7 @@
       text-decoration: none;
     }
 
-    .brand-logo { display: block; width: 168px; height: auto; filter: hue-rotate(158deg) saturate(1.25) drop-shadow(0 0 8px rgba(53, 178, 255, .5)); }
+    .brand-logo { display: block; width: 168px; height: auto; aspect-ratio: 176 / 77; object-fit: contain; object-position: left center; filter: drop-shadow(0 0 5px rgba(53, 178, 255, .4)); }
 
     .side-nav { display: grid; flex: 1; align-content: center; gap: 9px; margin-top: 14px; }
     .nav-link {
@@ -191,7 +191,7 @@
       background: transparent;
       cursor: pointer;
     }
-    .ntc-wallet-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px; border: 1px solid rgba(255, 192, 39, .55); border-radius: 99px; color: #ffe4a3; background: rgba(8, 24, 49, .9); font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .ntc-wallet-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px; border: 1px solid rgba(255, 192, 39, .55); border-radius: 99px; color: #ffe4a3; background: rgba(8, 24, 49, .9); font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
     .ntc-coin-mark { display: inline-grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 2px solid #ffe7a0; border-radius: 50%; color: #fff5c9; background: radial-gradient(circle at 35% 28%, #ffe994, #db8a13 58%, #713a08); box-shadow: inset 0 0 0 2px rgba(111, 58, 8, .45), 0 0 13px rgba(255, 180, 39, .32); font-size: 10px; font-weight: 950; letter-spacing: -.5px; text-shadow: 0 1px 2px #4c2800; }
     .ntc-wallet-chip .ntc-coin-mark { width: 28px; height: 28px; font-size: 8px; }
     .profile { display: flex; align-items: center; gap: 10px; text-align: left; }
@@ -591,6 +591,14 @@
     .ntc-progress-track { height: 10px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: #102a58; }
     .ntc-progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff8510, #ffe06a); transition: width .25s ease; }
     .ntc-disclaimer { margin-top: 10px !important; color: #b9c9e0 !important; font-size: 12px !important; }
+    .reward-details { margin-top: 12px; border: 1px solid rgba(130, 190, 235, .38); border-radius: 12px; color: #e0e9f7; background: rgba(5, 16, 34, .6); }
+    .reward-details summary { padding: 10px 12px; color: #fff; font-size: 13px; font-weight: 750; line-height: 1.4; cursor: pointer; }
+    .reward-details ul { display: grid; gap: 6px; margin: 0; padding: 0 16px 12px 30px; font-size: 13px; line-height: 1.5; }
+    .reward-details a { color: #a9ddff; }
+    #nutritionPage .feature-heading,
+    #exercisePage .exercise-section-title,
+    #followupPage .followup-panel-heading h2,
+    #minigamesPage .minigames-panel h2 { letter-spacing: -.3px; line-height: 1.25; }
     #minigamesPage .feature-banner::after { position: absolute; inset: 5px; border: 1px solid rgba(163, 232, 255, .22); content: ""; pointer-events: none; }
     #minigamesPage .fruit-game-stat, #minigamesPage .minigame-coming-soon li { border-color: rgba(130, 220, 255, .5); box-shadow: inset 0 0 10px rgba(53, 178, 255, .08), 0 0 8px rgba(53, 178, 255, .1); }
     #minigamesPage .fruit-game-arena, #minigamesPage .food-memory-grid, #minigamesPage .jump-fruit-intro, #minigamesPage .jump-fruit-canvas, #minigamesPage .parkour-intro, #minigamesPage .parkour-canvas, #minigamesPage .fruit-drop-canvas { border-color: rgba(130, 220, 255, .78); box-shadow: 0 0 5px rgba(112, 218, 255, .58), 0 0 15px rgba(53, 178, 255, .25), inset 0 0 18px rgba(76, 182, 255, .08), 0 10px 24px rgba(0, 0, 0, .28); }
@@ -727,6 +735,7 @@
     .notification-item strong { display: block; color: #eef7ff; font-size: 14px; }
     .notification-item p { margin: 4px 0 0; color: #c5d5ee; font-size: 13px; line-height: 1.45; }
     .notification-item time { display: block; margin-top: 6px; color: #91a8c8; font-size: 11px; }
+    .notification-item .notification-action { min-height: 40px; margin-top: 9px; }
     .notification-empty { color: #c5d5ee; }
     .profile-editor { display: grid; justify-items: center; gap: 10px; }
     .profile-avatar-preview, .profile-avatar-fallback {
@@ -987,6 +996,20 @@
     .workout-chart-column small { color: #c5d5ee; font-size: 10px; white-space: nowrap; }
     .workout-history { max-height: 420px; overflow-y: auto; margin-top: 14px; }
     .workout-history-item { align-items: flex-start; }
+    .workout-history-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; color: #dceaff; font-size: 13px; font-weight: 700; }
+    .workout-history-filter select { min-height: 42px; max-width: 100%; padding: 8px 10px; border: 1px solid rgba(130, 190, 235, .62); border-radius: 9px; color: #f3f7ff; background: #07182e; font: inherit; }
+    .workout-history-summary { min-height: 1.5em; margin: 8px 0; color: #b7ecff; font-size: 12px; }
+    .workout-history-day { padding: 10px; border: 1px solid rgba(130, 220, 255, .32); border-radius: 12px; background: rgba(3, 14, 32, .42); }
+    .workout-history-day > h4 { margin: 0 0 8px; color: #b7ecff; font-size: 14px; }
+    .workout-history-day-sessions, .workout-history-exercises { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .workout-history-session { width: 100%; }
+    .workout-history-session > summary { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; list-style: none; }
+    .workout-history-session > summary::-webkit-details-marker { display: none; }
+    .workout-history-session > summary::before { flex: 0 0 auto; color: #8adfff; content: "＋"; font-weight: 800; }
+    .workout-history-session[open] > summary::before { content: "−"; }
+    .workout-history-exercises { margin: 10px 0 0 20px; }
+    .workout-history-exercises li { display: grid; gap: 3px; padding: 9px; border-left: 2px solid rgba(130, 220, 255, .55); background: rgba(5, 20, 40, .65); }
+    .workout-history-exercises small { color: #c5d5ee; line-height: 1.45; }
     .workout-program { margin-top: 14px; border-top: 1px solid rgba(137, 197, 255, .25); padding-top: 12px; }
     .workout-program summary { color: #b7ecff; font-weight: 750; cursor: pointer; }
     .workout-program-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px; margin: 10px 0 0; padding: 0; list-style: none; }
@@ -1041,6 +1064,7 @@
     .exercise-guided-timer-fields label { display: grid; gap: 4px; color: #dceaff; font-size: 11px; font-weight: 700; }
     .exercise-guided-timer-fields input { width: 100%; min-width: 0; min-height: 40px; padding: 7px; border: 1px solid rgba(130, 190, 235, .62); border-radius: 9px; color: #f3f7ff; background: #07182e; font: inherit; }
     .exercise-guided-timer-fields input:disabled { opacity: .58; }
+    .exercise-guided-timer-fields [hidden] { display: none; }
     .exercise-guided-timer-actions { display: flex; flex-wrap: wrap; gap: 7px; }
     .exercise-guided-timer-actions button { min-height: 40px; padding: 7px 10px; border: 1px solid rgba(130, 220, 255, .55); border-radius: 9px; color: #eaf5ff; background: #102b4b; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .exercise-guided-timer-actions .exercise-guided-timer-start { border-color: rgba(255, 183, 62, .75); color: #191018; background: linear-gradient(180deg, #ffd24c, #ff8510); }
@@ -1065,10 +1089,10 @@
       .exercise-catalog-filters, .exercise-detail-layout { grid-template-columns: 1fr; }
       .exercise-detail-visual { height: 280px; min-height: 0; }
     }
-    #exercisePage .feature-panel, #exercisePage .video-card { border-color: rgba(130, 220, 255, .68); box-shadow: 0 0 5px rgba(112, 218, 255, .55), 0 0 15px rgba(53, 178, 255, .24), 0 8px 20px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(191, 239, 255, .18); }
-    #exercisePage .exercise-section { position: relative; padding: 14px; border: 1px solid rgba(130, 220, 255, .48); border-radius: 20px; background: linear-gradient(145deg, rgba(8, 25, 50, .56), rgba(4, 14, 33, .48)); box-shadow: inset 0 0 12px rgba(53, 178, 255, .06), 0 0 10px rgba(53, 178, 255, .1); }
-    #exercisePage .exercise-section-title { text-shadow: 0 0 12px rgba(112, 218, 255, .18); }
-    #exercisePage .exercise-note { padding: 12px 14px; border: 1px solid rgba(130, 220, 255, .52); border-radius: 14px; background: rgba(6, 22, 43, .78); box-shadow: inset 0 0 10px rgba(53, 178, 255, .07), 0 0 10px rgba(53, 178, 255, .12); }
+    #exercisePage .feature-panel, #exercisePage .video-card { border-color: rgba(137, 183, 226, .38); box-shadow: 0 8px 22px rgba(0, 0, 0, .26), inset 0 1px rgba(225, 241, 255, .06); }
+    #exercisePage .exercise-section { position: relative; padding: 16px; border: 1px solid rgba(137, 183, 226, .34); border-radius: 16px; background: linear-gradient(145deg, rgba(8, 25, 50, .72), rgba(4, 14, 33, .72)); box-shadow: 0 8px 20px rgba(0, 0, 0, .2); }
+    #exercisePage .exercise-section-title { text-shadow: none; }
+    #exercisePage .exercise-note { padding: 12px 14px; border: 1px solid rgba(137, 183, 226, .34); border-radius: 14px; background: rgba(6, 22, 43, .62); box-shadow: none; line-height: 1.6; }
     .exercise-gender-note { margin: -4px 0 14px; color: #d3def0; font-size: 12px; }
     .video-card[hidden] { display: none; }
     .video-preview { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #030b18; }
@@ -1183,7 +1207,12 @@
 
     @media (max-width: 1050px) {
       .sidebar { width: 190px; }
-      .side-bottom { margin-right: -28px; }
+      .side-bottom { margin-right: -14px; }
+      .sidebar .side-goal-summary { padding: 9px 8px; }
+      .sidebar .side-goal-summary .goal-summary-top { gap: 2px; }
+      .sidebar .side-goal-summary .goal-title { gap: 4px; font-size: 11px; }
+      .sidebar .side-goal-summary .goal-title > span { font-size: 18px; }
+      .sidebar .side-goal-summary .small-button { padding: 4px 4px; font-size: 11px; }
       main { margin-left: 190px; }
       .content-grid { grid-template-columns: 1.2fr .9fr; }
       .content-grid > :nth-child(3) { grid-column: 1 / -1; }
@@ -1329,6 +1358,29 @@
     #exercisePage .feature-panel {
       background: linear-gradient(145deg, rgba(9, 25, 50, .98), rgba(5, 15, 32, .98));
       backdrop-filter: none;
+      padding: 16px;
+      border-radius: 16px;
+    }
+    #exercisePage .exercise-banner {
+      border-color: rgba(130, 220, 255, .48);
+      box-shadow: 0 10px 28px rgba(2, 8, 24, .38);
+    }
+    #exercisePage .exercise-banner::after { border-color: rgba(163, 232, 255, .14); }
+    #exercisePage .feature-heading > span { filter: none; }
+    #exercisePage .exercise-card {
+      border-color: rgba(137, 183, 226, .36);
+      box-shadow: 0 7px 18px rgba(0, 0, 0, .24);
+    }
+    #exercisePage .exercise-card:hover {
+      border-color: rgba(177, 210, 242, .72);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, .3);
+    }
+    body.exercise-view .nav-link.active {
+      box-shadow: 0 4px 14px rgba(255, 103, 0, .3), inset 0 0 0 1px rgba(255, 238, 158, .45);
+    }
+    body.exercise-view .nav-link.active .nav-icon img { filter: none; }
+    @media (min-width: 821px) and (max-width: 1050px) {
+      body.exercise-view .brand, body.exercise-view .brand-logo { max-width: 100%; }
     }
     #exercisePage .video-card {
       background: linear-gradient(145deg, #0b1c36, #071329);
@@ -1340,6 +1392,46 @@
     #exercisePage .exercise-video-grid .video-copy h3 { font-size: 16px; }
     #exercisePage .exercise-video-grid .video-copy p { color: #e0e9f7; font-size: 14px; line-height: 1.5; }
     #exercisePage .exercise-video-grid .video-link { font-size: 13px; }
+    #exercisePage .exercise-banner {
+      background-image: linear-gradient(0deg, rgba(3, 10, 25, .82), transparent 70%), linear-gradient(90deg, rgba(3, 10, 25, .88), rgba(3, 10, 25, .38) 65%, rgba(3, 10, 25, .12)), url("assets/exercise-banner.png");
+    }
+    #exercisePage .exercise-eyebrow { margin-bottom: 8px; color: #a9ddf8; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    #exercisePage .exercise-banner p { max-width: 58ch; line-height: 1.5; }
+    #exercisePage .feature-panel { padding: clamp(18px, 2.2vw, 26px); }
+    #exercisePage .feature-heading { gap: 12px; line-height: 1.25; }
+    #exercisePage .feature-heading > span { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border: 1px solid rgba(135, 192, 230, .25); border-radius: 12px; background: rgba(29, 76, 115, .34); font-size: 21px; }
+    #exercisePage .workout-logbook > p:first-of-type, #exercisePage .exercise-catalog-intro { max-width: 85ch; margin: 0 0 14px; color: #d3def0; font-size: 14px; line-height: 1.65; }
+    #exercisePage .workout-reward-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    #exercisePage .workout-reward-summary span { padding: 6px 10px; border: 1px solid rgba(255, 192, 80, .35); border-radius: 9px; color: #ffe2a6; background: rgba(123, 75, 20, .17); font-size: 12px; font-weight: 700; }
+    #exercisePage .rest-timer-layout { gap: 22px; }
+    #exercisePage .rest-timer-display { border-color: #86c9ed; box-shadow: inset 0 0 18px rgba(53, 178, 255, .1); }
+    #exercisePage .rest-timer-modes button[aria-pressed="true"], #exercisePage .rest-timer-presets button[aria-pressed="true"] { box-shadow: inset 0 1px rgba(255, 255, 255, .12); }
+    #exercisePage .rest-timer-note { max-width: 100ch; padding-top: 14px; border-top: 1px solid rgba(137, 183, 226, .2); line-height: 1.6; }
+    #exercisePage .workout-calorie-settings, #exercisePage .workout-exercise-fields, #exercisePage .exercise-guided-timer { padding: 16px; border-color: rgba(137, 183, 226, .25); background: rgba(3, 14, 32, .42); }
+    #exercisePage .workout-session-controls { gap: 12px; margin: 18px 0; }
+    #exercisePage .workout-stats-grid { gap: 12px; }
+    #exercisePage .workout-stat { padding: 15px; border-color: rgba(137, 183, 226, .25); }
+    #exercisePage .workout-stat small { font-size: 12px; line-height: 1.4; }
+    #exercisePage .exercise-catalog-filters { gap: 12px; margin: 20px 0 14px; }
+    #exercisePage .exercise-catalog-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 14px; }
+    #exercisePage .exercise-catalog-card { border-color: rgba(137, 183, 226, .3); background: #0a1c35; box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+    #exercisePage .exercise-catalog-card-body { gap: 9px; padding: 14px; }
+    #exercisePage .exercise-catalog-card h3 { line-height: 1.35; }
+    #exercisePage .exercise-catalog-meta { font-size: 12px; line-height: 1.5; }
+    #exercisePage .exercise-catalog-actions button { min-height: 44px; }
+    #exercisePage .exercise-detail-panel { border-color: rgba(137, 183, 226, .36); box-shadow: 0 10px 24px rgba(0, 0, 0, .22); }
+    #exercisePage .exercise-filters { margin-top: 24px; padding: 16px; border-color: rgba(137, 183, 226, .3); }
+    #exercisePage .exercise-filter { box-shadow: none; }
+    #exercisePage .exercise-filter[aria-pressed="true"] { box-shadow: 0 3px 10px rgba(255, 140, 12, .22); }
+    #exercisePage .exercise-video-grid .video-card { border-color: rgba(137, 183, 226, .3); }
+    @media (max-width: 560px) {
+      #exercisePage .feature-panel, #exercisePage .exercise-section { padding: 16px; }
+      #exercisePage .exercise-banner p { max-width: 32ch; }
+      #exercisePage .exercise-catalog-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+      #exercisePage .exercise-catalog-card-body { padding: 12px; }
+      #exercisePage .workout-calorie-settings, #exercisePage .workout-exercise-fields, #exercisePage .exercise-guided-timer { padding: 12px; }
+      #exercisePage .exercise-filters { padding: 12px; }
+    }
     /* Matching readability treatment for the tracking page only. */
     #followupPage .followup-panel {
       background: radial-gradient(ellipse at 8% 0%, rgba(31, 130, 255, .16), transparent 58%), linear-gradient(145deg, rgba(9, 25, 50, .98), rgba(5, 15, 32, .98));
@@ -1685,7 +1777,7 @@
   <div class="app">
     <aside class="sidebar" aria-label="Navigation principale">
       <a class="brand" href="#accueil" aria-label="NutriPulse, accueil">
-        <img class="brand-logo" src="assets/brand-complete.png" alt="NutriPulse">
+        <img class="brand-logo" src="assets/nutripulse-logo-3d.png" alt="NutriPulse">
       </a>
       <button class="mobile-back-button" id="mobileBackButton" type="button" aria-label="Revenir à la page précédente" title="Retour à la page précédente">← Retour</button>
       <nav class="side-nav">
@@ -1728,7 +1820,7 @@
           <div class="search-results" id="searchResults" role="listbox"></div>
         </div>
         <div class="top-spacer"></div>
-        <div class="ntc-wallet-chip" aria-label="Solde NutriCoin virtuel"><span class="ntc-coin-mark" aria-hidden="true">NTC</span><strong id="ntcTopBalance">0</strong><span>NTC</span></div>
+        <a class="ntc-wallet-chip" href="#minijeux" title="Voir le portefeuille NutriCoin"><span class="visually-hidden">Mon portefeuille NutriCoin : </span><span class="ntc-coin-mark" aria-hidden="true">NTC</span><strong id="ntcTopBalance">0</strong><span>NTC</span></a>
         <button class="profile" type="button" data-modal="profile" aria-label="Modifier mon nom et ma photo de profil">
           <span class="avatar" aria-hidden="true"><span id="profileAvatarFallback">👤</span><img id="profileAvatarImage" alt="" hidden></span>
           <span class="profile-copy"><strong id="profileNameDisplay">Alex</strong><small>Niveau 0</small></span>
@@ -1893,7 +1985,7 @@
           <div class="faq-grid">
             <details class="faq-item"><summary>NutriPulse remplace-t-il un médecin ou un diététicien ?</summary><p>Non. Le site propose des idées générales de repas et d’activité ; il ne donne ni diagnostic ni conseil médical personnalisé. Pour un objectif de santé, une maladie, une grossesse ou une douleur, demande l’avis d’un professionnel de santé.</p></details>
             <details class="faq-item"><summary>Les calories et les portions sont-elles exactes ?</summary><p>Non, ce sont des estimations indicatives. Les valeurs réelles changent selon les marques, les ingrédients, les portions et la préparation. Elles ne remplacent pas un avis nutritionnel individualisé.</p></details>
-            <details class="faq-item"><summary>Comment fonctionne Mon suivi et comment gagner des badges ?</summary><p>Renseigne ton poids pour une journée ; les calories sont facultatives. Valide chaque journée pour gagner 5 XP. Dès le dimanche, valide la semaine pour gagner 10 XP supplémentaires, une seule fois, si au moins 6 journées sont validées. Les semaines précédentes restent accessibles. Les badges se débloquent après 10, 25, 50, 75, 100 et 150 journées validées.</p></details>
+            <details class="faq-item"><summary>Comment fonctionne Mon suivi et comment gagner des badges ?</summary><p>Renseigne ton poids pour une journée ; les calories sont facultatives. Valide chaque journée pour gagner 5 XP. Dès le dimanche, valide la semaine pour gagner 10 XP supplémentaires, une seule fois, si au moins 6 journées sont validées. Les semaines précédentes restent accessibles. Les badges se débloquent avec le total d’XP NutriPulse : 150, 400, 850, 1 500, 2 500 et 4 000 XP. Les badges déjà obtenus avec les anciens critères restent acquis.</p></details>
             <details class="faq-item"><summary>Où sont enregistrés mon profil, mon suivi et mes NTC ?</summary><p>Dans le stockage local du navigateur utilisé sur cet appareil. Le site ne crée pas de compte et son code n’envoie pas ces saisies vers un serveur NutriPulse. Les NTC sont des points virtuels sans valeur monétaire, non transférables et non synchronisés entre appareils. Ces données peuvent être perdues si le stockage du navigateur est effacé ou modifiées depuis ce navigateur ; sans serveur, NutriPulse ne peut pas empêcher toute triche.</p></details>
             <details class="faq-item"><summary>Comment effacer mes données enregistrées ?</summary><p>Dans les réglages de ton navigateur, efface les données du site (stockage local) pour NutriPulse. Cela supprimera aussi les informations de profil, d’hydratation et de suivi enregistrées dans ce navigateur.</p></details>
             <details class="faq-item"><summary>Les vidéos et les images viennent-elles de NutriPulse ?</summary><p>Les vidéos d’exercices s’ouvrent sur YouTube et certaines photos sont chargées depuis Unsplash. Ces services externes appliquent leurs propres règles de confidentialité. Adapte les exercices à tes capacités et arrête si tu ressens une douleur.</p></details>
@@ -1974,6 +2066,7 @@
             <section class="feature-panel french-recipe-panel" aria-labelledby="worldRecipesTitle">
               <h2 class="feature-heading" id="worldRecipesTitle"><span aria-hidden="true">👩‍🍳</span> Chercher une recette</h2>
               <p class="recipe-search-note">Tape le nom d’une recette ou un ingrédient pour trouver une entrée, un plat, un dessert, un smoothie ou un porridge.</p>
+              <p class="recipe-search-note"><strong>À savoir :</strong> les recettes sont indicatives et n’ont pas toutes été testées ou vérifiées. Vérifie les ingrédients, les allergènes et les cuissons avant de cuisiner.</p>
               <form class="recipe-search-form" id="worldRecipeForm">
                 <label class="field" for="worldRecipeQuery">Nom de la recette
                   <span class="recipe-autocomplete-wrap">
@@ -2135,8 +2228,9 @@
 
       <section class="page-view" id="exercisePage" data-page-view="exercices" aria-labelledby="exerciseTitle" hidden>
         <header class="feature-banner exercise-banner">
+          <span class="exercise-eyebrow">Ton espace d’entraînement</span>
           <h1 id="exerciseTitle">Exercices</h1>
-          <p>Musculation, cardio, yoga, Pilates et boxe : une séance vidéo adaptée à chaque niveau.</p>
+          <p>Entraîne-toi à ton rythme, découvre les mouvements et suis tes progrès.</p>
         </header>
         <section class="feature-panel rest-timer" aria-labelledby="restTimerTitle">
           <h2 class="feature-heading" id="restTimerTitle"><span aria-hidden="true">⏱️</span> Chronomètre d’entraînement</h2>
@@ -2359,6 +2453,11 @@
         <section class="feature-panel workout-logbook" aria-labelledby="workoutLogbookTitle">
           <h2 class="feature-heading" id="workoutLogbookTitle"><span aria-hidden="true">🏋️</span> Carnet de musculation</h2>
           <p>Enregistre tes exercices, tes charges et tes performances. Tes séances restent sauvegardées dans ce navigateur sur cet appareil.</p>
+          <div class="workout-reward-summary" aria-label="Récompenses d’une séance terminée">
+            <span>+10 XP par séance terminée · fait progresser tes badges</span>
+            <span>Jusqu’à +10 points d’effort par jour, selon le plafond quotidien</span>
+            <span>200 points d’effort = 1 NTC</span>
+          </div>
           <div class="workout-calorie-settings">
             <label for="workoutBodyWeight">Poids corporel pour estimer les calories (kg)
               <input id="workoutBodyWeight" type="number" inputmode="decimal" min="20" max="350" step="0.1" placeholder="Facultatif">
@@ -2392,13 +2491,16 @@
                   <input id="workoutSets" type="number" inputmode="numeric" min="1" max="50" step="1" value="3" required>
                 </label>
                 <label for="workoutReps">Répétitions
-                  <input id="workoutReps" type="number" inputmode="numeric" min="1" max="500" step="1" value="10" required>
+                  <input id="workoutReps" type="number" inputmode="numeric" min="1" max="500" step="1" value="10">
+                </label>
+                <label for="workoutDurationSeconds">Durée par série (secondes)
+                  <input id="workoutDurationSeconds" type="number" inputmode="numeric" min="1" max="3600" step="1">
                 </label>
                 <label for="workoutWeight">Poids (kg)
                   <input id="workoutWeight" type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="0" required>
                 </label>
                 <label for="workoutRest">Repos entre séries (secondes)
-                  <input id="workoutRest" type="number" inputmode="numeric" min="1" max="600" step="1" value="60" required>
+                  <input id="workoutRest" type="number" inputmode="numeric" min="0" max="600" step="1" value="60" required>
                 </label>
               </div>
               <button class="primary-button workout-add-button" type="submit">Ajouter cet exercice</button>
@@ -2429,6 +2531,12 @@
           </div>
           <section class="workout-history" aria-labelledby="workoutHistoryTitle">
             <h3 id="workoutHistoryTitle">Historique des entraînements</h3>
+            <label class="workout-history-filter" for="workoutHistoryDate">Afficher les séances
+              <select id="workoutHistoryDate">
+                <option value="">Tous les jours</option>
+              </select>
+            </label>
+            <p class="workout-history-summary" id="workoutHistorySummary" role="status" aria-live="polite"></p>
             <ol class="workout-history-list" id="workoutHistory"></ol>
           </section>
           <details class="workout-program">
@@ -2501,17 +2609,26 @@
                 <section class="exercise-guided-timer" aria-labelledby="exerciseGuidedTimerTitle">
                   <h4 id="exerciseGuidedTimerTitle">Faire cet exercice maintenant</h4>
                   <p class="exercise-guided-timer-plan" id="exerciseGuidedTimerPlan"></p>
-                  <p class="exercise-guided-timer-help">Quand une animation 3D est disponible, le mannequin montre sa pose de départ, suit le chronomètre, s’arrête au repos et repart après un décompte annoncé. Pour les répétitions, valide la fin de ta série : l’application ne détecte pas tes mouvements. Le chronomètre reste utilisable avec les exercices illustrés en image fixe.</p>
+                  <p class="exercise-guided-timer-help" id="exerciseGuidedTimerCoachHelp"></p>
                   <div class="exercise-guided-timer-display" id="exerciseGuidedTimerDisplay" role="timer" aria-label="Chronomètre de l’exercice">00:00</div>
                   <div class="exercise-guided-timer-fields">
                     <label for="exerciseGuidedTimerSets">Séries
                       <input id="exerciseGuidedTimerSets" type="number" inputmode="numeric" min="1" max="30" step="1">
                     </label>
                     <label for="exerciseGuidedTimerPrep">Préparation (s)
-                      <input id="exerciseGuidedTimerPrep" type="number" inputmode="numeric" min="0" max="30" step="1" value="5">
+                      <input id="exerciseGuidedTimerPrep" type="number" inputmode="numeric" min="0" max="30" step="1" value="10">
                     </label>
                     <label for="exerciseGuidedTimerTarget">Répétitions / durée
                       <input id="exerciseGuidedTimerTarget" type="text" maxlength="40">
+                    </label>
+                    <label id="exerciseGuidedTimerRepsTargetLabel" for="exerciseGuidedTimerRepsTarget">Répétitions à faire
+                      <input id="exerciseGuidedTimerRepsTarget" type="number" inputmode="numeric" min="1" max="500" step="1">
+                    </label>
+                    <label id="exerciseGuidedTimerActualRepsLabel" for="exerciseGuidedTimerActualReps">Répétitions comptées
+                      <input id="exerciseGuidedTimerActualReps" type="number" inputmode="numeric" min="0" max="500" step="1" value="0" readonly>
+                    </label>
+                    <label for="exerciseGuidedTimerWeight">Charge ajoutée (kg)
+                      <input id="exerciseGuidedTimerWeight" type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="0">
                     </label>
                     <label for="exerciseGuidedTimerRest">Repos (secondes)
                       <input id="exerciseGuidedTimerRest" type="number" inputmode="numeric" min="0" max="600" step="1">
@@ -2519,10 +2636,14 @@
                   </div>
                   <div class="exercise-guided-timer-actions">
                     <button class="exercise-guided-timer-start" id="exerciseGuidedTimerStart" type="button">▶ Démarrer la série</button>
-                    <button id="exerciseGuidedTimerCompleteSet" type="button">✓ Série terminée</button>
+                    <button class="exercise-guided-timer-start" id="exerciseGuidedTimerCountRep" type="button" hidden>+1 répétition (sans animation)</button>
+                    <button id="exerciseGuidedTimerUndoRep" type="button" hidden>↶ Corriger −1</button>
+                    <button id="exerciseGuidedTimerCompleteSet" type="button">✓ Terminer plus tôt</button>
                     <button id="exerciseGuidedTimerSkipRest" type="button" hidden>Passer le repos</button>
                     <button id="exerciseGuidedTimerReset" type="button">↺ Réinitialiser</button>
+                    <button class="exercise-guided-timer-start" id="exerciseAddToLogbook" type="button">📒 Voir le carnet</button>
                   </div>
+                  <p class="exercise-guided-timer-help">Pour regrouper plusieurs exercices, commence une séance dans le carnet avant ta première série. Sinon, l’exercice terminé est enregistré comme une séance autonome. Les séries terminées donnent aussi jusqu’à +5 points d’effort par jour, selon le plafond quotidien.</p>
                   <p class="exercise-guided-timer-status" id="exerciseGuidedTimerStatus" role="status" aria-live="polite"></p>
                   <p class="exercise-coach-announcement" id="exerciseCoachAnnouncement" role="status" aria-live="assertive"></p>
                 </section>
@@ -2545,7 +2666,7 @@
       <section class="page-view" id="minigamesPage" data-page-view="minijeux" aria-labelledby="minigamesTitle" hidden>
         <header class="feature-banner minigames-banner">
           <h1 id="minigamesTitle">Mini-jeux</h1>
-          <p>Attrape, aligne et fais rebondir les fruits tout en suivant tes points d’effort.</p>
+          <p>Découvre les aventures NutriPulse et relève les défis de nos mini-jeux.</p>
         </header>
         <section class="minigames-panel ntc-wallet-card" aria-labelledby="ntcWalletTitle">
           <span class="ntc-coin-mark" aria-hidden="true">NTC</span>
@@ -2554,6 +2675,14 @@
             <div class="ntc-balance"><strong id="ntcBalance">0</strong><span>NTC</span></div>
             <p id="ntcEffortLabel">0 / 200 points d’effort avant le prochain NTC</p>
             <div class="ntc-progress-track" role="progressbar" aria-label="Progression vers le prochain NutriCoin" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" id="ntcProgressTrack"><div class="ntc-progress-fill" id="ntcProgressFill"></div></div>
+            <details class="reward-details">
+              <summary>Comment fonctionnent les NutriCoins ?</summary>
+              <ul>
+                <li>Les activités éligibles, comme les mini-jeux, le défi du jour et les exercices, donnent des points d’effort.</li>
+                <li>200 points d’effort donnent 1 NTC, avec un maximum de 20 points d’effort par jour, toutes activités confondues.</li>
+                <li>Les NTC sont des points virtuels sans valeur monétaire, enregistrés dans ce navigateur. Ils ne peuvent pas encore être dépensés dans la Boutique V2, qui est en préparation.</li>
+              </ul>
+            </details>
           </div>
         </section>
         <div class="minigames-layout">
@@ -2775,8 +2904,17 @@
         <div class="followup-dashboard">
           <div class="followup-top-grid">
             <section class="followup-panel followup-badges-panel" aria-labelledby="followupBadgesTitle">
-              <div class="followup-panel-heading"><h2 id="followupBadgesTitle"><span aria-hidden="true">🏆</span>Tes badges de performance</h2><span class="followup-muted">Appuie sur un badge pour voir le détail</span></div>
+              <div class="followup-panel-heading"><h2 id="followupBadgesTitle"><span aria-hidden="true">🏆</span>Tes badges de performance</h2><span class="followup-muted">Gagne des XP pour débloquer tes badges. Appuie sur un badge pour voir le détail.</span></div>
               <div class="followup-badge-grid" id="followupBadges"></div>
+              <details class="reward-details">
+                <summary>Comment gagner des XP et des badges ?</summary>
+                <ul>
+                  <li>Valide une journée de suivi : +5 XP. Dès dimanche, valide une semaine d’au moins 6 journées : +10 XP supplémentaires, une fois pour cette semaine.</li>
+                  <li>Termine le défi du jour : +5 XP. Termine une séance dans le carnet de musculation : +10 XP, qui font aussi progresser les badges de performance.</li>
+                  <li>Les badges se débloquent selon ton total d’XP. Les badges déjà obtenus avec les anciens critères restent acquis.</li>
+                  <li>Les XP et les points d’effort sont distincts : les XP ne se convertissent pas en NutriCoins. <a href="#minijeux">Voir mon portefeuille NutriCoin</a>.</li>
+                </ul>
+              </details>
             </section>
             <section class="followup-panel followup-level" aria-label="Niveau et expérience">
               <div class="followup-level-ring" id="followupLevelRing"><div><small>Niveau</small><strong id="followupLevel">1</strong></div></div>
@@ -2968,6 +3106,7 @@
         ["fruit-runner", 5],
         ["fruit-drop", 5],
         ["daily-challenge", 5],
+        ["guided-exercise", 5],
         ["workout-logbook", 10]
       ]);
       $$(".exercise-video-grid .video-card").forEach(card => {
@@ -3229,6 +3368,28 @@
                 day: "numeric", month: "long", year: "numeric"
               });
               article.append(title, message, date);
+              const today = followupDateKey(new Date());
+              if (item.id === `daily-challenge-${today}`) {
+                const challengeAction = document.createElement("button");
+                const challengeComplete = followupState.dailyChallenge?.date === today && followupState.dailyChallenge.completed === true;
+                challengeAction.type = "button";
+                challengeAction.className = "primary-button notification-action";
+                challengeAction.textContent = challengeComplete ? "✓ Défi déjà validé" : "Valider mon défi · +5 XP";
+                challengeAction.disabled = challengeComplete;
+                challengeAction.addEventListener("click", () => {
+                  closeModal();
+                  if (followupDateKey(new Date()) !== today) {
+                    renderDailyChallenge();
+                    location.hash = "#accueil";
+                    showToast("Le défi du jour vient de changer. Regarde le nouveau défi !");
+                    return;
+                  }
+                  const checkbox = $("#dailyChallengeComplete");
+                  if (!checkbox.checked && !checkbox.disabled) checkbox.click();
+                  location.hash = "#accueil";
+                });
+                article.append(challengeAction);
+              }
               list.append(article);
             });
             modalBody.replaceChildren(list);
@@ -3299,12 +3460,12 @@
       });
 
       const followupBadgeData = [
-        { name: "Loup", days: 10 },
-        { name: "Crocodile", days: 25 },
-        { name: "Cerf", days: 50 },
-        { name: "Gorille", days: 75 },
-        { name: "Grizzly", days: 100 },
-        { name: "Lion", days: 150 }
+        { name: "Loup", xp: 150, previousXp: 50, legacyDays: 10 },
+        { name: "Crocodile", xp: 400, previousXp: 125, legacyDays: 25 },
+        { name: "Cerf", xp: 850, previousXp: 250, legacyDays: 50 },
+        { name: "Gorille", xp: 1500, previousXp: 375, legacyDays: 75 },
+        { name: "Grizzly", xp: 2500, previousXp: 500, legacyDays: 100 },
+        { name: "Lion", xp: 4000, previousXp: 750, legacyDays: 150 }
       ];
       const followupDayNames = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
       const followupWeeklyBonusXp = 10;
@@ -3360,6 +3521,12 @@
       if (!followupState.weeks || typeof followupState.weeks !== "object") followupState.weeks = {};
       if (!Number.isFinite(followupState.lifetime)) followupState.lifetime = 0;
       if (!Number.isFinite(followupState.xpTotal)) followupState.xpTotal = Number(followupState.xp) || 0;
+      if (!Number.isFinite(followupState.badgeLegacyDays)) followupState.badgeLegacyDays = Math.max(0, followupState.lifetime);
+      if (!Number.isFinite(followupState.badgeXpBeforeRebalance)) followupState.badgeXpBeforeRebalance = Math.max(0, followupState.xpTotal);
+      const followupBadgeIsUnlocked = badge =>
+        followupState.xpTotal >= badge.xp ||
+        followupState.badgeXpBeforeRebalance >= badge.previousXp ||
+        followupState.badgeLegacyDays >= badge.legacyDays;
       let followupStorageWarningShown = false;
 
       function saveFollowup() {
@@ -3498,7 +3665,7 @@
           const name = document.createElement("strong");
           name.textContent = badge.name;
           const requirement = document.createElement("small");
-          requirement.textContent = `${badge.days} jours validés`;
+          requirement.textContent = `${badge.xp.toLocaleString("fr-FR")} XP`;
           button.append(image, name, requirement);
           button.addEventListener("click", () => showFollowupBadge(index));
           root.append(button);
@@ -3508,16 +3675,16 @@
       function showFollowupBadge(index) {
         const badge = followupBadgeData[index];
         if (!badge) return;
-        const earnedDays = Math.max(0, followupState.lifetime);
-        const previousThreshold = index ? followupBadgeData[index - 1].days : 0;
-        const progress = Math.max(0, Math.min(100, ((earnedDays - previousThreshold) / (badge.days - previousThreshold)) * 100));
+        const earnedXp = Math.max(0, followupState.xpTotal);
+        const preserved = earnedXp < badge.xp && followupBadgeIsUnlocked(badge);
+        const progress = preserved ? 100 : Math.min(100, earnedXp / badge.xp * 100);
         $("#followupBadgeDialogImage").src = `assets/followup-badge-${index + 1}.png`;
         $("#followupBadgeDialogImage").alt = `Badge ${badge.name}`;
         $("#followupBadgeDialogTitle").textContent = badge.name;
-        $("#followupBadgeDialogStatus").textContent = earnedDays >= badge.days ? "Badge débloqué !" : "Badge encore verrouillé";
-        $("#followupBadgeDialogGoal").textContent = `Objectif : ${badge.days} journées validées`;
+        $("#followupBadgeDialogStatus").textContent = preserved ? "Badge conservé grâce aux anciens critères." : followupBadgeIsUnlocked(badge) ? "Badge débloqué !" : "Badge encore verrouillé";
+        $("#followupBadgeDialogGoal").textContent = `Objectif : ${badge.xp.toLocaleString("fr-FR")} XP au total`;
         $("#followupBadgeDialogBar").style.width = `${progress}%`;
-        $("#followupBadgeDialogProgress").textContent = `${Math.min(earnedDays, badge.days)} / ${badge.days} journées validées`;
+        $("#followupBadgeDialogProgress").textContent = `${Math.min(earnedXp, badge.xp).toLocaleString("fr-FR")} / ${badge.xp.toLocaleString("fr-FR")} XP${preserved ? " · badge déjà acquis" : ""}`;
         $("#followupBadgeDialog").showModal();
       }
 
@@ -3760,7 +3927,7 @@
           button.textContent = days[index].validated ? "✓ Validée" : future ? "À venir" : "Valider ce jour";
         });
         $$(".followup-badge").forEach((button, index) => {
-          button.classList.toggle("unlocked", followupState.lifetime >= followupBadgeData[index].days);
+          button.classList.toggle("unlocked", followupBadgeIsUnlocked(followupBadgeData[index]));
         });
         drawFollowupWeightChart(days);
         return !shouldSave || saveFollowup();
@@ -4339,13 +4506,21 @@
       const workoutCalorieEstimateIsValid = estimate => estimate === undefined ||
         Boolean(estimate && typeof estimate === "object" && Number.isInteger(estimate.min) &&
           Number.isInteger(estimate.max) && estimate.min >= 0 && estimate.max >= estimate.min && estimate.max <= 10000);
-      const workoutExerciseIsValid = exercise => Boolean(exercise && typeof exercise === "object" && !Array.isArray(exercise) &&
-        workoutCategories.includes(exercise.category) && typeof exercise.name === "string" &&
-        exercise.name.trim().length > 0 && exercise.name.length <= 60 &&
-        Number.isInteger(exercise.sets) && exercise.sets >= 1 && exercise.sets <= 50 &&
-        Number.isInteger(exercise.reps) && exercise.reps >= 1 && exercise.reps <= 500 &&
-        Number.isFinite(exercise.weightKg) && exercise.weightKg >= 0 && exercise.weightKg <= 1000 &&
-        Number.isInteger(exercise.restSeconds) && exercise.restSeconds >= 1 && exercise.restSeconds <= 600);
+      const workoutExerciseIsValid = exercise => {
+        if (!exercise || typeof exercise !== "object" || Array.isArray(exercise) ||
+            !workoutCategories.includes(exercise.category) || typeof exercise.name !== "string" ||
+            exercise.name.trim().length === 0 || exercise.name.length > 60 ||
+            !Number.isInteger(exercise.sets) || exercise.sets < 1 || exercise.sets > 50 ||
+            !Number.isFinite(exercise.weightKg) || exercise.weightKg < 0 || exercise.weightKg > 1000 ||
+            !Number.isInteger(exercise.restSeconds) || exercise.restSeconds < 0 || exercise.restSeconds > 600) {
+          return false;
+        }
+        const hasRepetitions = exercise.reps !== undefined;
+        const hasDuration = exercise.durationSeconds !== undefined;
+        return hasRepetitions !== hasDuration &&
+          (!hasRepetitions || (Number.isInteger(exercise.reps) && exercise.reps >= 1 && exercise.reps <= 500)) &&
+          (!hasDuration || (Number.isInteger(exercise.durationSeconds) && exercise.durationSeconds >= 1 && exercise.durationSeconds <= 3600));
+      };
       const workoutSessionIsValid = session => Boolean(session && typeof session === "object" && !Array.isArray(session) &&
         typeof session.id === "string" && session.id.length > 0 && session.id.length <= 100 &&
         Number.isFinite(session.startedAt) && session.startedAt > 0 && session.startedAt <= 8640000000000000 &&
@@ -4355,7 +4530,8 @@
       const workoutActiveSessionIsValid = session => Boolean(session && typeof session === "object" && !Array.isArray(session) &&
         Number.isFinite(session.startedAt) && session.startedAt > 0 && session.startedAt <= 8640000000000000 &&
         Array.isArray(session.exercises) && session.exercises.length <= 50 &&
-        session.exercises.every(workoutExerciseIsValid));
+        session.exercises.every(workoutExerciseIsValid) &&
+        (session.autoFinishAfterGuided === undefined || typeof session.autoFinishAfterGuided === "boolean"));
       let workoutLogbookState = { sessions: [], activeSession: null };
       try {
         const storedWorkout = JSON.parse(localStorage.getItem(workoutStorageKey) || "null");
@@ -4380,6 +4556,9 @@
       const workoutExerciseFields = $("#workoutExerciseFields");
       const workoutExerciseForm = $("#workoutExerciseForm");
       const workoutDraftList = $("#workoutDraftList");
+      const workoutHistoryDate = $("#workoutHistoryDate");
+      const workoutHistorySummary = $("#workoutHistorySummary");
+      const workoutHistory = $("#workoutHistory");
       const workoutRewardStatus = $("#workoutRewardStatus");
       let workoutTimerInterval = 0;
 
@@ -4394,7 +4573,8 @@
         }
       }
       function workoutVolume(exercises) {
-        return exercises.reduce((total, exercise) => total + exercise.sets * exercise.reps * exercise.weightKg, 0);
+        return exercises.reduce((total, exercise) =>
+          total + (exercise.durationSeconds ? 0 : exercise.sets * exercise.reps * exercise.weightKg), 0);
       }
       function workoutWeightText(weight) {
         return `${weight.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} kg`;
@@ -4407,6 +4587,53 @@
         if (hours) return `${hours} h ${minutes} min`;
         if (wholeSeconds > 0 && wholeMinutes === 0) return `${wholeSeconds} s`;
         return `${wholeMinutes} min`;
+      }
+      function workoutExerciseGroups(exercises) {
+        const groups = new Map();
+        exercises.forEach((exercise, index) => {
+          const timed = exercise.durationSeconds !== undefined;
+          const key = JSON.stringify([
+            exercise.category.toLocaleLowerCase("fr-FR"),
+            exercise.name.trim().toLocaleLowerCase("fr-FR"),
+            exercise.weightKg,
+            timed,
+            exercise.restSeconds
+          ]);
+          let group = groups.get(key);
+          if (!group) {
+            group = {
+              name: exercise.name,
+              category: exercise.category,
+              weightKg: exercise.weightKg,
+              restSeconds: exercise.restSeconds,
+              timed,
+              setValues: [],
+              sourceIndices: []
+            };
+            groups.set(key, group);
+          }
+          const setValue = timed ? exercise.durationSeconds : exercise.reps;
+          for (let set = 0; set < exercise.sets; set += 1) group.setValues.push(setValue);
+          group.sourceIndices.push(index);
+        });
+        return [...groups.values()];
+      }
+      function workoutExerciseGroupPerformanceText(group) {
+        const count = group.setValues.length;
+        const total = group.setValues.reduce((sum, value) => sum + value, 0);
+        const allEqual = group.setValues.every(value => value === group.setValues[0]);
+        if (allEqual) {
+          const perSet = group.timed ? workoutDurationText(group.setValues[0]) : `${group.setValues[0]} répétitions`;
+          const totalText = group.timed ? workoutDurationText(total) : `${total} au total`;
+          return `${count} série${count === 1 ? "" : "s"} × ${perSet} (${totalText})`;
+        }
+        const valuesText = group.setValues.map(value => group.timed ? workoutDurationText(value) : String(value)).join(" / ");
+        const totalText = group.timed ? workoutDurationText(total) : `${total} au total`;
+        return `${count} série${count === 1 ? "" : "s"} · ${group.timed ? "durée" : "répétitions"} par série : ${valuesText} (${totalText})`;
+      }
+      function workoutLocalDateKey(timestamp) {
+        const date = new Date(timestamp);
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
       }
       function estimateWorkoutCalories(exercises, bodyWeightKg, durationSeconds) {
         if (!Number.isFinite(bodyWeightKg) || bodyWeightKg < 20 || bodyWeightKg > 350 || durationSeconds <= 0 || !exercises.length) return null;
@@ -4443,7 +4670,7 @@
         workoutDraftList.replaceChildren();
         const active = workoutLogbookState.activeSession;
         if (!active) return;
-        active.exercises.forEach((exercise, index) => {
+        workoutExerciseGroups(active.exercises).forEach((exercise, index) => {
           const item = document.createElement("li");
           item.className = "workout-draft-item";
           const copy = document.createElement("span");
@@ -4451,7 +4678,9 @@
           const title = document.createElement("strong");
           title.textContent = `${exercise.name} · ${exercise.category}`;
           const details = document.createElement("small");
-          details.textContent = `${exercise.sets} séries × ${exercise.reps} répétitions · ${workoutWeightText(exercise.weightKg)} · repos ${exercise.restSeconds} s`;
+          const loadText = exercise.weightKg > 0 ? workoutWeightText(exercise.weightKg) : "poids du corps";
+          const restSummary = exercise.restSeconds ? `repos ${exercise.restSeconds} s` : "sans repos";
+          details.textContent = `${workoutExerciseGroupPerformanceText(exercise)} · ${loadText} · ${restSummary}`;
           copy.append(title, details);
           const actions = document.createElement("span");
           actions.className = "workout-item-actions";
@@ -4461,6 +4690,7 @@
           restButton.dataset.workoutAction = "rest";
           restButton.dataset.workoutIndex = String(index);
           restButton.textContent = `⏱ Repos ${exercise.restSeconds} s`;
+          restButton.hidden = exercise.restSeconds === 0;
           const removeButton = document.createElement("button");
           removeButton.type = "button";
           removeButton.className = "workout-remove-button";
@@ -4488,7 +4718,7 @@
 
         const records = new Map();
         sessions.forEach(session => session.exercises.forEach(exercise => {
-          if (exercise.weightKg <= 0) return;
+          if (exercise.durationSeconds || exercise.weightKg <= 0) return;
           const key = `${exercise.category.toLocaleLowerCase("fr-FR")}:${exercise.name.trim().toLocaleLowerCase("fr-FR")}`;
           const current = records.get(key);
           if (!current || exercise.weightKg > current.weightKg) {
@@ -4554,32 +4784,98 @@
           chart.setAttribute("aria-label", `Volume soulevé pour les ${chartSessions.length} dernières séances.`);
         }
 
-        const history = $("#workoutHistory");
-        history.replaceChildren();
+        const selectedDate = workoutHistoryDate.value;
+        const sessionsByDay = new Map();
+        sessions.forEach(session => {
+          const dateKey = workoutLocalDateKey(session.completedAt);
+          if (!sessionsByDay.has(dateKey)) sessionsByDay.set(dateKey, []);
+          sessionsByDay.get(dateKey).push(session);
+        });
+        const allDayOption = document.createElement("option");
+        allDayOption.value = "";
+        allDayOption.textContent = "Tous les jours";
+        workoutHistoryDate.replaceChildren(allDayOption);
+        [...sessionsByDay.keys()].sort().reverse().forEach(dateKey => {
+          const option = document.createElement("option");
+          option.value = dateKey;
+          option.textContent = new Date(`${dateKey}T12:00:00`).toLocaleDateString("fr-FR", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
+          workoutHistoryDate.append(option);
+        });
+        workoutHistoryDate.value = sessionsByDay.has(selectedDate) ? selectedDate : "";
+        const visibleDays = workoutHistoryDate.value
+          ? [[workoutHistoryDate.value, sessionsByDay.get(workoutHistoryDate.value)]]
+          : [...sessionsByDay.entries()].sort(([first], [second]) => second.localeCompare(first));
+        const visibleSessions = visibleDays.reduce((total, [, daySessions]) => total + daySessions.length, 0);
+        const visibleExercises = visibleDays.reduce((total, [, daySessions]) =>
+          total + daySessions.reduce((dayTotal, session) => dayTotal + workoutExerciseGroups(session.exercises).length, 0), 0);
+        workoutHistorySummary.textContent = visibleSessions
+          ? `${visibleSessions} séance${visibleSessions === 1 ? "" : "s"} · ${visibleExercises} exercice${visibleExercises === 1 ? "" : "s"}${workoutHistoryDate.value ? "" : ` · ${visibleDays.length} jour${visibleDays.length === 1 ? "" : "s"}`}`
+          : "Tes séances terminées apparaîtront ici.";
+        workoutHistory.replaceChildren();
         if (!sessions.length) {
           const empty = document.createElement("li");
           empty.className = "workout-history-item";
           empty.textContent = "Tes séances terminées apparaîtront ici.";
-          history.append(empty);
+          workoutHistory.append(empty);
         } else {
-          sessions.forEach(session => {
-            const item = document.createElement("li");
-            item.className = "workout-history-item";
-            const copy = document.createElement("span");
-            copy.className = "workout-history-copy";
-            const date = document.createElement("strong");
-            date.textContent = new Date(session.completedAt).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-            const exerciseSummary = document.createElement("small");
-            exerciseSummary.textContent = session.exercises.map(exercise =>
-              `${exercise.name} (${exercise.sets} × ${exercise.reps} · ${workoutWeightText(exercise.weightKg)})`).join(" · ");
-            const result = document.createElement("small");
-            const calorieText = session.calorieEstimate
-              ? ` · ~${session.calorieEstimate.min}–${session.calorieEstimate.max} kcal estimées`
-              : "";
-            result.textContent = `${session.exercises.length} exercice${session.exercises.length > 1 ? "s" : ""} · ${workoutDurationText(Math.floor((session.completedAt - session.startedAt) / 1000))} · volume ${workoutWeightText(workoutVolume(session.exercises))}${calorieText}`;
-            copy.append(date, exerciseSummary, result);
-            item.append(copy);
-            history.append(item);
+          visibleDays.forEach(([dateKey, daySessions]) => {
+            const dayItem = document.createElement("li");
+            dayItem.className = "workout-history-day";
+            const dayHeading = document.createElement("h4");
+            dayHeading.textContent = new Date(`${dateKey}T12:00:00`).toLocaleDateString("fr-FR", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              year: "numeric"
+            });
+            const dayList = document.createElement("ol");
+            dayList.className = "workout-history-day-sessions";
+            daySessions.forEach(session => {
+              const item = document.createElement("li");
+              item.className = "workout-history-item";
+              const sessionDetails = document.createElement("details");
+              sessionDetails.className = "workout-history-session";
+              const sessionSummary = document.createElement("summary");
+              const copy = document.createElement("span");
+              copy.className = "workout-history-copy";
+              const time = document.createElement("strong");
+              time.textContent = new Date(session.completedAt).toLocaleTimeString("fr-FR", {
+                hour: "2-digit",
+                minute: "2-digit"
+              });
+              const result = document.createElement("small");
+              const calorieText = session.calorieEstimate
+                ? ` · ~${session.calorieEstimate.min}–${session.calorieEstimate.max} kcal estimées`
+                : "";
+              const exerciseGroups = workoutExerciseGroups(session.exercises);
+              result.textContent = `${exerciseGroups.length} exercice${exerciseGroups.length > 1 ? "s" : ""} · ${workoutDurationText(Math.floor((session.completedAt - session.startedAt) / 1000))} · volume ${workoutWeightText(workoutVolume(session.exercises))}${calorieText}`;
+              copy.append(time, result);
+              sessionSummary.append(copy);
+              const exerciseList = document.createElement("ul");
+              exerciseList.className = "workout-history-exercises";
+              exerciseGroups.forEach(exercise => {
+                const exerciseItem = document.createElement("li");
+                const exerciseName = document.createElement("strong");
+                exerciseName.textContent = `${exercise.name} · ${exercise.category}`;
+                const performance = document.createElement("small");
+                performance.textContent = workoutExerciseGroupPerformanceText(exercise);
+                const loadAndRest = document.createElement("small");
+                const loadText = exercise.weightKg > 0 ? `Charge : ${workoutWeightText(exercise.weightKg)}` : "Poids du corps";
+                const restText = exercise.restSeconds > 0 ? `repos ${exercise.restSeconds} s` : "sans repos";
+                loadAndRest.textContent = `${loadText} · ${restText}`;
+                exerciseItem.append(exerciseName, performance, loadAndRest);
+                exerciseList.append(exerciseItem);
+              });
+              sessionDetails.append(sessionSummary, exerciseList);
+              item.append(sessionDetails);
+              dayList.append(item);
+            });
+            dayItem.append(dayHeading, dayList);
+            workoutHistory.append(dayItem);
           });
         }
       }
@@ -4587,9 +4883,11 @@
         const active = workoutLogbookState.activeSession;
         workoutExerciseFields.disabled = !active;
         workoutStartButton.disabled = Boolean(active);
-        workoutFinishButton.disabled = !active || active.exercises.length === 0;
+        workoutFinishButton.disabled = !active;
         if (active) {
-          workoutSessionStatus.textContent = `${active.exercises.length} exercice${active.exercises.length > 1 ? "s" : ""} dans la séance en cours.`;
+          const exerciseCount = workoutExerciseGroups(active.exercises).length;
+          const setCount = active.exercises.reduce((total, exercise) => total + exercise.sets, 0);
+          workoutSessionStatus.textContent = `${exerciseCount} exercice${exerciseCount > 1 ? "s" : ""} · ${setCount} série${setCount === 1 ? "" : "s"} enregistrée${setCount === 1 ? "" : "s"}.`;
         } else if (workoutLogbookState.sessions.length) {
           workoutSessionStatus.textContent = "Prêt pour une nouvelle séance.";
         }
@@ -4609,6 +4907,43 @@
         restTimerDisplay.scrollIntoView({ behavior: "smooth", block: "center" });
       }
 
+      function prefillWorkoutExercise({ category, name, sets, reps, durationSeconds, weightKg, restSeconds }) {
+        const exerciseName = typeof name === "string" ? name.trim() : "";
+        if (!workoutCategories.includes(category) || !exerciseName || exerciseName.length > 60) {
+          console.error("Impossible de préremplir le carnet avec cet exercice.");
+          showToast("Cet exercice ne peut pas être ajouté au carnet.");
+          return false;
+        }
+        if (!workoutLogbookState.activeSession) workoutStartButton.click();
+        if (!workoutLogbookState.activeSession) {
+          showToast("La séance n’a pas pu démarrer dans le carnet. Réessaie.");
+          return false;
+        }
+        $("#workoutCategory").value = category;
+        $("#workoutExerciseName").value = exerciseName;
+        $("#workoutSets").value = Number.isInteger(sets) && sets >= 1 && sets <= 50 ? String(sets) : "";
+        $("#workoutReps").value = Number.isInteger(reps) && reps >= 1 && reps <= 500 ? String(reps) : "";
+        $("#workoutDurationSeconds").value = Number.isInteger(durationSeconds) && durationSeconds >= 1 && durationSeconds <= 3600
+          ? String(durationSeconds)
+          : "";
+        $("#workoutWeight").value = Number.isFinite(weightKg) && weightKg >= 0 ? String(weightKg) : "0";
+        $("#workoutRest").value = Number.isInteger(restSeconds) && restSeconds >= 0 && restSeconds <= 600
+          ? String(restSeconds)
+          : "60";
+        workoutExerciseFields.scrollIntoView({ behavior: "smooth", block: "center" });
+        $("#workoutExerciseName").focus({ preventScroll: true });
+        showToast("Exercice prérempli. Vérifie les répétitions ou la durée, puis la charge réellement utilisée.");
+        return true;
+      }
+
+      const workoutRepsInput = $("#workoutReps");
+      const workoutDurationInput = $("#workoutDurationSeconds");
+      workoutRepsInput.addEventListener("input", () => {
+        if (workoutRepsInput.value) workoutDurationInput.value = "";
+      });
+      workoutDurationInput.addEventListener("input", () => {
+        if (workoutDurationInput.value) workoutRepsInput.value = "";
+      });
       workoutStartButton.addEventListener("click", () => {
         if (workoutLogbookState.activeSession) return;
         workoutLogbookState.activeSession = { startedAt: Date.now(), exercises: [] };
@@ -4620,18 +4955,74 @@
         renderWorkoutLogbook();
         workoutTimerInterval = window.setInterval(updateWorkoutClock, 1000);
       });
+      function recordGuidedExerciseSet(timer, exercise, repetitions) {
+        const weightInput = $("#exerciseGuidedTimerWeight");
+        const weightKg = weightInput.value.trim() === "" ? 0 : Number(weightInput.value);
+        weightInput.setAttribute("aria-invalid", String(!Number.isFinite(weightKg) || weightKg < 0 || weightKg > 1000));
+        if (!weightInput.reportValidity()) return null;
+        if (!exercise || !workoutCategories.includes(exercise.category)) {
+          console.error("Impossible d’enregistrer cet exercice guidé au carnet.");
+          showToast("Cet exercice ne peut pas être enregistré au carnet.");
+          return null;
+        }
+        if (workoutLogbookState.activeSession?.exercises.length >= 50) {
+          showToast("La séance a atteint sa limite de 50 séries enregistrées.");
+          return null;
+        }
+        const activeBefore = workoutLogbookState.activeSession;
+        const startedAt = Number.isFinite(timer.sessionStartedAt) && timer.sessionStartedAt > 0
+          ? timer.sessionStartedAt
+          : Date.now();
+        if (!activeBefore) {
+          workoutLogbookState.activeSession = {
+            startedAt,
+            exercises: [],
+            autoFinishAfterGuided: true
+          };
+          workoutRewardStatus.textContent = "";
+        }
+        const active = workoutLogbookState.activeSession;
+        const record = {
+          category: exercise.category,
+          name: exercise.name,
+          sets: 1,
+          ...(timer.timed ? { durationSeconds: timer.workSeconds } : { reps: repetitions }),
+          weightKg,
+          restSeconds: timer.restSeconds
+        };
+        active.exercises.push(record);
+        if (!saveWorkoutLogbook()) {
+          active.exercises.pop();
+          if (!activeBefore) workoutLogbookState.activeSession = null;
+          renderWorkoutLogbook();
+          return null;
+        }
+        if (!workoutTimerInterval) workoutTimerInterval = window.setInterval(updateWorkoutClock, 1000);
+        renderWorkoutLogbook();
+        return Boolean(active.autoFinishAfterGuided);
+      }
       workoutExerciseForm.addEventListener("submit", event => {
         event.preventDefault();
         if (!workoutLogbookState.activeSession) return;
+        const repsValue = workoutRepsInput.value;
+        const durationValue = workoutDurationInput.value;
+        if (!workoutExerciseForm.reportValidity()) return;
+        if (Boolean(repsValue) === Boolean(durationValue)) {
+          showToast(repsValue
+            ? "Choisis les répétitions ou la durée de chaque série, pas les deux."
+            : "Indique les répétitions ou la durée de chaque série.");
+          (repsValue ? workoutDurationInput : workoutRepsInput).focus();
+          return;
+        }
         const exercise = {
           category: $("#workoutCategory").value,
           name: $("#workoutExerciseName").value.trim(),
           sets: Number($("#workoutSets").value),
-          reps: Number($("#workoutReps").value),
+          ...(repsValue ? { reps: Number(repsValue) } : {}),
+          ...(durationValue ? { durationSeconds: Number(durationValue) } : {}),
           weightKg: Number($("#workoutWeight").value),
           restSeconds: Number($("#workoutRest").value)
         };
-        if (!workoutExerciseForm.reportValidity()) return;
         if (!workoutExerciseIsValid(exercise)) {
           showToast("Vérifie les informations de l’exercice avant de l’ajouter.");
           return;
@@ -4648,21 +5039,37 @@
         const button = event.target.closest("button[data-workout-action]");
         if (!button || !workoutLogbookState.activeSession) return;
         const index = Number(button.dataset.workoutIndex);
-        const exercise = workoutLogbookState.activeSession.exercises[index];
+        const groups = workoutExerciseGroups(workoutLogbookState.activeSession.exercises);
+        const exercise = groups[index];
         if (!exercise) return;
         if (button.dataset.workoutAction === "rest") {
           startWorkoutRest(exercise.restSeconds);
           return;
         }
         if (button.dataset.workoutAction !== "remove") return;
-        const [removed] = workoutLogbookState.activeSession.exercises.splice(index, 1);
-        if (!saveWorkoutLogbook()) workoutLogbookState.activeSession.exercises.splice(index, 0, removed);
+        const active = workoutLogbookState.activeSession;
+        const previousExercises = active.exercises;
+        const removedIndices = new Set(exercise.sourceIndices);
+        active.exercises = previousExercises.filter((_, exerciseIndex) => !removedIndices.has(exerciseIndex));
+        if (!saveWorkoutLogbook()) active.exercises = previousExercises;
         renderWorkoutLogbook();
       });
       workoutFinishButton.addEventListener("click", () => {
         const active = workoutLogbookState.activeSession;
-        if (!active || active.exercises.length === 0) {
-          showToast("Ajoute au moins un exercice avant de terminer ta séance.");
+        if (!active) return;
+        if (active.exercises.length === 0) {
+          workoutLogbookState.activeSession = null;
+          if (!saveWorkoutLogbook()) {
+            workoutLogbookState.activeSession = active;
+            renderWorkoutLogbook();
+            return;
+          }
+          window.clearInterval(workoutTimerInterval);
+          workoutTimerInterval = 0;
+          renderWorkoutLogbook();
+          workoutSessionStatus.textContent = "Chrono arrêté sans enregistrer de séance vide.";
+          workoutRewardStatus.textContent = "Ajoute au moins un exercice pour conserver une séance dans l’historique.";
+          showToast("Chrono arrêté. Aucun exercice n’a été enregistré.");
           return;
         }
         const bodyWeightInput = $("#workoutBodyWeight");
@@ -4707,14 +5114,19 @@
         }
         const reward = awardEffortPoints("workout-logbook", 10);
         if (reward.awarded > 0) {
-          workoutRewardStatus.textContent += ` +${reward.awarded} points d’effort.`;
+          workoutRewardStatus.textContent += ` +${reward.awarded} points d’effort${reward.coins ? ` et +${reward.coins} NTC` : ""}.`;
         } else if (reward.duplicate) {
           workoutRewardStatus.textContent += " Les points d’effort de séance ont déjà été attribués aujourd’hui.";
+        } else if (reward.saved) {
+          workoutRewardStatus.textContent += " La limite quotidienne des points d’effort est atteinte.";
+        } else {
+          workoutRewardStatus.textContent += " Les points d’effort n’ont pas pu être enregistrés.";
         }
         renderWorkoutLogbook();
         workoutSessionStatus.textContent = "Séance terminée et enregistrée.";
         showToast("Ta séance a été enregistrée.");
       });
+      workoutHistoryDate.addEventListener("change", renderWorkoutProgress);
       renderWorkoutLogbook();
       if (workoutLogbookState.activeSession) workoutTimerInterval = window.setInterval(updateWorkoutClock, 1000);
 
@@ -4915,6 +5327,7 @@
         const durationSeconds = durationMidpoint === null
           ? null
           : durationMatch[3].toLocaleLowerCase("fr-FR").startsWith("m") ? durationMidpoint * 60 : durationMidpoint;
+        const repetitionMatch = durationSeconds === null ? target.match(/(\d+)(?:\s*[–-]\s*(\d+))?/) : null;
         const continuous = !setMatch && durationSeconds !== null;
         const restSeconds = continuous ? 0 : exercise.category === "Cardio" ? 45
           : exercise.level === "advanced" ? 90
@@ -4924,8 +5337,9 @@
           target: setMatch ? target : prescription,
           timed: durationSeconds !== null,
           workSeconds: durationSeconds,
+          repsTarget: durationSeconds !== null ? null : repetitionMatch ? Number(repetitionMatch[2] || repetitionMatch[1]) : 10,
           restSeconds,
-          prepSeconds: 5
+          prepSeconds: 10
         };
       }
       function formatExerciseGuidedTime(milliseconds, countdown = true) {
@@ -4966,17 +5380,20 @@
         const announcement = $("#exerciseCoachAnnouncement");
         announcement.textContent = message;
         if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function") {
-          const frenchVoice = window.speechSynthesis.getVoices()
-            .find(voice => voice.lang.toLocaleLowerCase("fr-FR").startsWith("fr"));
-          if (frenchVoice) {
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(message);
-            utterance.voice = frenchVoice;
-            utterance.lang = "fr-FR";
-            utterance.rate = 0.95;
-            window.speechSynthesis.speak(utterance);
-            return;
-          }
+          const synthesis = window.speechSynthesis;
+          const voices = synthesis.getVoices();
+          const frenchVoice = voices.find(voice => String(voice.lang || "").replace("_", "-").toLowerCase() === "fr-fr")
+            || voices.find(voice => String(voice.lang || "").toLowerCase().startsWith("fr"));
+          const utterance = new SpeechSynthesisUtterance(message);
+          utterance.lang = "fr-FR";
+          utterance.rate = 0.88;
+          utterance.pitch = 1;
+          utterance.volume = 1;
+          if (frenchVoice) utterance.voice = frenchVoice;
+          synthesis.cancel();
+          synthesis.resume();
+          synthesis.speak(utterance);
+          return;
         }
         playExerciseCoachSignal();
       }
@@ -4984,33 +5401,71 @@
         const timer = exerciseGuidedTimer;
         const display = $("#exerciseGuidedTimerDisplay");
         const status = $("#exerciseGuidedTimerStatus");
+        const coachHelp = $("#exerciseGuidedTimerCoachHelp");
         const startButton = $("#exerciseGuidedTimerStart");
         const completeButton = $("#exerciseGuidedTimerCompleteSet");
+        const countRepButton = $("#exerciseGuidedTimerCountRep");
+        const undoRepButton = $("#exerciseGuidedTimerUndoRep");
         const skipButton = $("#exerciseGuidedTimerSkipRest");
+        const actualRepsInput = $("#exerciseGuidedTimerActualReps");
+        const repsTargetInput = $("#exerciseGuidedTimerRepsTarget");
         if (!timer) return;
         const elapsed = timer.elapsedMs;
+        const actualReps = Number(actualRepsInput.value) || 0;
         const isCountdown = timer.phase === "prep" || timer.phase === "rest" || (timer.phase === "work" && timer.timed);
         const shownTime = isCountdown ? timer.remainingMs
           : timer.phase === "work" ? elapsed : timer.phase === "ready" && timer.timed ? timer.workSeconds * 1000 : 0;
-        display.textContent = formatExerciseGuidedTime(shownTime, isCountdown || timer.phase === "ready");
+        const repetitionWork = timer.phase === "work" && !timer.timed;
+        const modelUnavailable = window.nutripulseExerciseModelAvailability === "unavailable";
+        display.textContent = repetitionWork
+          ? `${actualReps} / ${timer.repsTarget}`
+          : formatExerciseGuidedTime(shownTime, isCountdown || timer.phase === "ready");
+        display.setAttribute("aria-label", repetitionWork ? "Répétitions effectuées" : "Chronomètre de l’exercice");
+        coachHelp.textContent = timer.timed
+          ? "Après la préparation, le mannequin suit le temps d’effort, s’arrête pendant le repos puis reprend à la série suivante."
+          : modelUnavailable
+            ? "Cette fiche n’a pas d’animation 3D disponible. Fais tes répétitions et utilise « +1 répétition » pour les compter; le repos puis la série suivante seront gérés automatiquement. Le site ne détecte pas ton corps."
+            : "À la fin de la préparation, le mannequin enchaîne automatiquement les répétitions. Fais-les en même temps que lui; le compteur suit chaque mouvement, puis le repos et la série suivante démarrent seuls. Mets en pause pour ralentir. Le site ne détecte pas ton corps.";
         if (timer.phase === "done") status.textContent = `Toutes les séries sont terminées. Bravo !`;
         else if (timer.phase === "prep") status.textContent = `${timer.paused ? "Pause de préparation" : "Prépare-toi"} — départ dans ${formatExerciseGuidedTime(timer.remainingMs)}.`;
         else if (timer.phase === "rest") status.textContent = `${timer.paused ? "Pause du repos" : "Repos"} après la série ${timer.completedSet} sur ${timer.totalSets}.`;
-        else if (timer.phase === "work") status.textContent = `${timer.paused ? "Pause" : timer.timed ? "Série chronométrée" : "Série en cours"} ${timer.currentSet} sur ${timer.totalSets} · ${timer.target}.`;
+        else if (timer.phase === "work") status.textContent = timer.timed
+          ? `${timer.paused ? "Pause" : "Série chronométrée"} ${timer.currentSet} sur ${timer.totalSets} · ${timer.target}.`
+          : `${timer.paused ? "Pause" : "Série en cours"} ${timer.currentSet} sur ${timer.totalSets} · ${actualReps}/${timer.repsTarget} répétitions.`;
         else status.textContent = `Prêt pour la série ${timer.currentSet} sur ${timer.totalSets} · préparation ${timer.prepSeconds} s · ${timer.target}.`;
         startButton.textContent = timer.running ? "Ⅱ Pause" : timer.paused ? "▶ Reprendre" : timer.phase === "done" ? "✅ Terminé" : "▶ Préparer la série";
         startButton.disabled = timer.phase === "done";
         completeButton.hidden = timer.phase !== "work" || timer.timed;
-        completeButton.disabled = !timer.running;
+        const validActualReps = Number.isInteger(actualReps) && actualReps >= 1 && actualReps <= 500;
+        $("#exerciseGuidedTimerActualRepsLabel").hidden = timer.timed;
+        $("#exerciseGuidedTimerRepsTargetLabel").hidden = timer.timed;
+        repsTargetInput.disabled = timer.timed || timer.phase !== "ready" || timer.currentSet > 1;
+        actualRepsInput.disabled = timer.timed || timer.phase !== "work";
+        const modelRepInProgress = Boolean(window.nutripulseExerciseModelRepInProgress);
+        completeButton.disabled = !timer.running || (!timer.timed && !validActualReps) || modelRepInProgress;
+        countRepButton.hidden = timer.timed || timer.phase !== "work" || !modelUnavailable;
+        countRepButton.disabled = !timer.running || actualReps >= timer.repsTarget || modelRepInProgress;
+        undoRepButton.hidden = timer.timed || timer.phase !== "work" || !modelUnavailable;
+        undoRepButton.disabled = !timer.running || actualReps <= 0 || modelRepInProgress;
         skipButton.hidden = timer.phase !== "rest";
         $("#exerciseGuidedTimerSets").disabled = timer.phase !== "ready" || timer.currentSet > 1;
         $("#exerciseGuidedTimerPrep").disabled = timer.phase !== "ready" || timer.currentSet > 1;
         $("#exerciseGuidedTimerRest").disabled = timer.phase !== "ready" || timer.currentSet > 1;
         const previousState = window.nutripulseExerciseGuidedTimerState;
-        const state = { phase: timer.phase, running: timer.running, currentSet: timer.currentSet, totalSets: timer.totalSets };
+        const state = {
+          phase: timer.phase,
+          running: timer.running,
+          currentSet: timer.currentSet,
+          totalSets: timer.totalSets,
+          timed: timer.timed,
+          repsTarget: timer.repsTarget,
+          repsCompleted: actualReps
+        };
         window.nutripulseExerciseGuidedTimerState = state;
         if (!previousState || previousState.phase !== state.phase || previousState.running !== state.running ||
-            previousState.currentSet !== state.currentSet || previousState.totalSets !== state.totalSets) {
+            previousState.currentSet !== state.currentSet || previousState.totalSets !== state.totalSets ||
+            previousState.timed !== state.timed || previousState.repsTarget !== state.repsTarget ||
+            previousState.repsCompleted !== state.repsCompleted) {
           window.dispatchEvent(new CustomEvent("nutripulse:exercise-guided-timer", { detail: state }));
         }
       }
@@ -5030,16 +5485,11 @@
         const timer = exerciseGuidedTimer;
         if (!timer) return;
         timer.currentSet = timer.completedSet + 1;
+        $("#exerciseGuidedTimerActualReps").value = "0";
+        $("#exerciseGuidedTimerActualReps").setAttribute("aria-invalid", "false");
         timer.running = true;
         timer.paused = false;
-        if (timer.prepSeconds > 0) {
-          timer.phase = "prep";
-          timer.remainingMs = timer.prepSeconds * 1000;
-          timer.deadline = startedAt + timer.remainingMs;
-          announceExerciseCoach(`Repos terminé. Prépare-toi, la série ${timer.currentSet} reprend dans ${timer.prepSeconds} secondes.`);
-        } else {
-          startExerciseGuidedWork(timer, startedAt);
-        }
+        startExerciseGuidedWork(timer, startedAt);
         startExerciseGuidedTimerInterval();
         renderExerciseGuidedTimer();
       }
@@ -5049,12 +5499,38 @@
         timer.elapsedMs = 0;
         timer.remainingMs = timer.timed ? timer.workSeconds * 1000 : 0;
         timer.deadline = timer.timed ? startedAt + timer.remainingMs : 0;
-        announceExerciseCoach(`C’est parti pour la série ${timer.currentSet} sur ${timer.totalSets}.`);
+        if (!timer.timed) $("#exerciseGuidedTimerActualReps").value = "0";
+        announceExerciseCoach(timer.completedSet
+          ? `Repos terminé. La série ${timer.currentSet} sur ${timer.totalSets} commence.`
+          : `C’est parti pour la série ${timer.currentSet} sur ${timer.totalSets}.`);
       }
       function completeExerciseGuidedSet(completedAt = performance.now()) {
         const timer = exerciseGuidedTimer;
         if (!timer) return;
+        const exercise = exerciseCatalogData.find(item => item.id === timer.exerciseId);
+        const repetitionsInput = $("#exerciseGuidedTimerActualReps");
+        const repetitions = repetitionsInput.value.trim() === "" ? NaN : Number(repetitionsInput.value);
+        const validRepetitions = Number.isInteger(repetitions) && repetitions >= 1 && repetitions <= 500;
+        if (!timer.timed && !validRepetitions) {
+          repetitionsInput.setAttribute("aria-invalid", "true");
+          $("#exerciseGuidedTimerStatus").textContent = "Saisis le nombre réel de répétitions faites pour enregistrer cette série.";
+          repetitionsInput.focus();
+          return;
+        }
+        const autoFinishAfterGuided = recordGuidedExerciseSet(timer, exercise, repetitions);
+        if (autoFinishAfterGuided === null) {
+          timer.running = false;
+          timer.paused = true;
+          stopExerciseGuidedTimerInterval();
+          renderExerciseGuidedTimer();
+          $("#exerciseGuidedTimerStatus").textContent = "La série n’a pas été enregistrée. Vérifie la charge et l’espace disponible dans le carnet, puis reprends.";
+          return;
+        }
+        let completionMessage = "";
         timer.completedSet = timer.currentSet;
+        const setPerformance = timer.timed
+          ? workoutDurationText(timer.workSeconds)
+          : `${repetitions} répétitions`;
         if (timer.currentSet >= timer.totalSets) {
           timer.phase = "done";
           timer.running = false;
@@ -5062,15 +5538,32 @@
           timer.remainingMs = 0;
           stopExerciseGuidedTimerInterval();
           announceExerciseCoach("Toutes les séries sont terminées. Bravo !");
+          const reward = awardEffortPoints("guided-exercise", 5);
+          const effortMessage = !reward.saved
+            ? "Séries terminées, mais les points d’effort n’ont pas pu être enregistrés."
+            : reward.duplicate
+              ? "Séries terminées. Les points d’effort des exercices ont déjà été obtenus aujourd’hui."
+              : reward.awarded
+                ? `Séries terminées : +${reward.awarded} points d’effort${reward.coins ? ` et +${reward.coins} NTC` : ""} !`
+                : "Séries terminées. La limite quotidienne des points d’effort est atteinte.";
+          if (autoFinishAfterGuided) {
+            workoutFinishButton.click();
+            completionMessage = `Toutes les séries sont enregistrées. ${workoutRewardStatus.textContent} ${effortMessage}`;
+          } else {
+            completionMessage = `Toutes les séries sont enregistrées dans ta séance. Termine-la dans le carnet pour valider +10 XP et faire progresser tes badges. ${effortMessage}`;
+          }
         } else if (timer.restSeconds > 0) {
           timer.phase = "rest";
           timer.remainingMs = timer.restSeconds * 1000;
           timer.deadline = completedAt + timer.remainingMs;
+          completionMessage = `Série ${timer.completedSet} enregistrée au carnet : ${setPerformance}.`;
           announceExerciseCoach(`Série ${timer.completedSet} terminée. Repos de ${timer.restSeconds} secondes.`);
         } else {
+          completionMessage = `Série ${timer.completedSet} enregistrée au carnet : ${setPerformance}.`;
           moveExerciseGuidedTimerToNextSet(completedAt);
         }
         renderExerciseGuidedTimer();
+        if (completionMessage) $("#exerciseGuidedTimerStatus").textContent = completionMessage;
       }
       function tickExerciseGuidedTimer() {
         const timer = exerciseGuidedTimer;
@@ -5113,11 +5606,18 @@
         $("#exerciseGuidedTimerPrep").setAttribute("aria-invalid", "false");
         $("#exerciseGuidedTimerTarget").value = defaults.target;
         $("#exerciseGuidedTimerTarget").readOnly = true;
+        $("#exerciseGuidedTimerRepsTarget").value = defaults.repsTarget === null ? "" : String(defaults.repsTarget);
+        $("#exerciseGuidedTimerRepsTarget").setAttribute("aria-invalid", "false");
+        $("#exerciseGuidedTimerActualReps").value = "0";
+        $("#exerciseGuidedTimerActualReps").setAttribute("aria-invalid", "false");
+        $("#exerciseGuidedTimerWeight").value = "0";
+        $("#exerciseGuidedTimerWeight").setAttribute("aria-invalid", "false");
         $("#exerciseGuidedTimerRest").value = String(defaults.restSeconds);
         $("#exerciseGuidedTimerRest").setAttribute("aria-invalid", "false");
         exerciseGuidedTimer = {
           ...defaults,
           exerciseId: exercise.id,
+          repsTarget: defaults.repsTarget,
           totalSets: defaults.sets,
           currentSet: 1,
           completedSet: 0,
@@ -5127,10 +5627,29 @@
           elapsedMs: 0,
           remainingMs: 0,
           startedAt: 0,
-          deadline: 0
+          deadline: 0,
+          sessionStartedAt: 0
         };
+        window.nutripulseExerciseModelAvailability = exercise.modelId || exercise.animationClip ? "loading" : "unavailable";
         renderExerciseGuidedTimer();
+        window.dispatchEvent(new Event("nutripulse:exercise-model-status"));
       }
+      $("#exerciseGuidedTimerActualReps").addEventListener("input", event => {
+        event.currentTarget.setAttribute("aria-invalid", "false");
+        renderExerciseGuidedTimer();
+      });
+      $("#exerciseGuidedTimerRepsTarget").addEventListener("input", event => {
+        const input = event.currentTarget;
+        if (!exerciseGuidedTimer || exerciseGuidedTimer.phase !== "ready" || exerciseGuidedTimer.timed) return;
+        const value = input.value.trim() === "" ? NaN : Number(input.value);
+        const valid = Number.isInteger(value) && value >= 1 && value <= 500;
+        input.setAttribute("aria-invalid", String(!valid));
+        if (valid) exerciseGuidedTimer.repsTarget = value;
+        renderExerciseGuidedTimer();
+      });
+      $("#exerciseGuidedTimerWeight").addEventListener("input", event => {
+        event.currentTarget.setAttribute("aria-invalid", "false");
+      });
       $("#exerciseGuidedTimerSets").addEventListener("input", () => {
         if (!exerciseGuidedTimer || exerciseGuidedTimer.phase !== "ready" || exerciseGuidedTimer.currentSet > 1) return;
         const value = Number($("#exerciseGuidedTimerSets").value);
@@ -5173,13 +5692,18 @@
           const prep = prepValue === "" ? NaN : Number(prepValue);
           const restValue = $("#exerciseGuidedTimerRest").value;
           const rest = restValue === "" ? NaN : Number(restValue);
-          if (!Number.isInteger(sets) || sets < 1 || sets > 30 || !Number.isInteger(prep) || prep < 0 || prep > 30 || !Number.isInteger(rest) || rest < 0 || rest > 600) {
-            $("#exerciseGuidedTimerStatus").textContent = "Choisis 1 à 30 séries, 0 à 30 secondes de préparation et 0 à 600 secondes de repos.";
+          const repsTarget = Number($("#exerciseGuidedTimerRepsTarget").value);
+          if (!Number.isInteger(sets) || sets < 1 || sets > 30 || !Number.isInteger(prep) || prep < 0 || prep > 30 ||
+              !Number.isInteger(rest) || rest < 0 || rest > 600 ||
+              (!timer.timed && (!Number.isInteger(repsTarget) || repsTarget < 1 || repsTarget > 500))) {
+            $("#exerciseGuidedTimerStatus").textContent = "Vérifie le nombre de séries, de répétitions, la préparation et le repos.";
             return;
           }
           timer.totalSets = sets;
           timer.prepSeconds = prep;
           timer.restSeconds = rest;
+          if (!timer.timed) timer.repsTarget = repsTarget;
+          timer.sessionStartedAt = Date.now();
           const now = performance.now();
           if (prep > 0) {
             timer.phase = "prep";
@@ -5204,9 +5728,44 @@
           completeExerciseGuidedSet();
         }
       });
+      window.addEventListener("nutripulse:exercise-model-repetition-finished", () => {
+        const timer = exerciseGuidedTimer;
+        if (!timer) return;
+        const repetitions = Number($("#exerciseGuidedTimerActualReps").value) || 0;
+        if (timer.phase === "work" && timer.running && !timer.timed && repetitions < timer.repsTarget) {
+          $("#exerciseGuidedTimerActualReps").value = String(repetitions + 1);
+          renderExerciseGuidedTimer();
+          if (repetitions + 1 >= timer.repsTarget) completeExerciseGuidedSet();
+          return;
+        }
+        renderExerciseGuidedTimer();
+      });
+      window.addEventListener("nutripulse:exercise-model-status", renderExerciseGuidedTimer);
+      $("#exerciseGuidedTimerCountRep").addEventListener("click", () => {
+        const timer = exerciseGuidedTimer;
+        if (!timer || timer.phase !== "work" || timer.timed || !timer.running) return;
+        const actualRepsInput = $("#exerciseGuidedTimerActualReps");
+        const repetitions = Number(actualRepsInput.value) || 0;
+        if (repetitions >= timer.repsTarget) return;
+        actualRepsInput.value = String(repetitions + 1);
+        renderExerciseGuidedTimer();
+        if (repetitions + 1 >= timer.repsTarget && !window.nutripulseExerciseModelRepInProgress) {
+          completeExerciseGuidedSet();
+        }
+      });
+      $("#exerciseGuidedTimerUndoRep").addEventListener("click", () => {
+        const timer = exerciseGuidedTimer;
+        if (!timer || timer.phase !== "work" || timer.timed || !timer.running) return;
+        const actualRepsInput = $("#exerciseGuidedTimerActualReps");
+        actualRepsInput.value = String(Math.max(0, (Number(actualRepsInput.value) || 0) - 1));
+        renderExerciseGuidedTimer();
+      });
       $("#exerciseGuidedTimerSkipRest").addEventListener("click", moveExerciseGuidedTimerToNextSet);
       $("#exerciseGuidedTimerReset").addEventListener("click", () => {
         if (selectedCatalogExercise) resetExerciseGuidedTimer(selectedCatalogExercise);
+      });
+      $("#exerciseAddToLogbook").addEventListener("click", () => {
+        workoutLogbook.scrollIntoView({ behavior: "smooth", block: "start" });
       });
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) tickExerciseGuidedTimer();
@@ -5355,20 +5914,7 @@
             : videoType.includes("Cardio-boxe") ? "Cardio-boxe" : "Cardio";
         const workoutName = $("h3", card)?.textContent.trim() || "Séance vidéo";
         workoutButton.addEventListener("click", () => {
-          if (!workoutLogbookState.activeSession) workoutStartButton.click();
-          if (!workoutLogbookState.activeSession) {
-            showToast("La séance n’a pas pu démarrer dans le carnet. Réessaie.");
-            return;
-          }
-          $("#workoutCategory").value = workoutCategory;
-          $("#workoutExerciseName").value = workoutName;
-          $("#workoutSets").value = "";
-          $("#workoutReps").value = "";
-          $("#workoutWeight").value = "0";
-          $("#workoutRest").value = "60";
-          $("#workoutExerciseFields").scrollIntoView({ behavior: "smooth", block: "center" });
-          $("#workoutExerciseName").focus({ preventScroll: true });
-          showToast("Séance préremplie. Confirme les séries, répétitions et charges réellement effectuées.");
+          prefillWorkoutExercise({ category: workoutCategory, name: workoutName });
         });
         const preview = $(".video-preview", card);
         const host = document.createElement("div");
@@ -5466,6 +6012,7 @@
         const copy = $(".video-copy", card);
         copy.append(button, progress, status, workoutButton);
       });
+
 
       const fruitGameArena = $("#fruitGameArena");
       const fruitGameStart = $("#fruitGameStart");
@@ -7627,6 +8174,326 @@
           ingredients: [["Lentilles sèches", "70 g"], ["Carotte", "1"], ["Oignon", "1/2"], ["Bouillon", "300 ml"], ["Cumin", "1 pincée"]],
           instructions: "Fais revenir l’oignon et la carotte en dés. Ajoute les lentilles, le cumin et le bouillon, puis laisse mijoter environ 25 minutes jusqu’à ce que les lentilles soient tendres."
         },
+        {
+          name: "Poulet citron et herbes", aliases: ["poulet au citron", "poulet citron herbes"], servings: 4, category: "Plat", tags: ["Viande"],
+          ingredients: [["Blancs de poulet", "4"], ["Citron", "1"], ["Huile d’olive", "2 c. à soupe"], ["Herbes séchées", "1 c. à café"], ["Gousses d’ail", "2"]],
+          instructions: "Mélange le jus du citron, l’huile, l’ail haché et les herbes. Enrobe le poulet, puis cuis-le dans une poêle à feu moyen jusqu’à ce qu’il soit cuit à cœur. Sers avec les légumes ou l’accompagnement de ton choix."
+        },
+        {
+          name: "Émincé de dinde aux champignons", aliases: ["dinde champignons", "escalope de dinde"], servings: 4, category: "Plat", tags: ["Viande", "Légume"],
+          ingredients: [["Escalopes de dinde", "600 g"], ["Champignons de Paris", "300 g"], ["Oignon", "1"], ["Crème fraîche", "120 ml"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Émince la dinde, l’oignon et les champignons. Fais revenir l’oignon et la dinde dans l’huile jusqu’à cuisson complète. Ajoute les champignons, cuis 5 minutes, puis verse la crème et réchauffe doucement."
+        },
+        {
+          name: "Boulettes de dinde au four", aliases: ["boulettes dinde", "boulettes de volaille"], servings: 4, category: "Plat", tags: ["Viande"],
+          ingredients: [["Dinde hachée", "500 g"], ["Œuf", "1"], ["Chapelure", "40 g"], ["Oignon", "1"], ["Persil", "2 c. à soupe"]],
+          instructions: "Préchauffe le four à 200 °C. Mélange la dinde avec l’œuf, la chapelure, l’oignon finement haché et le persil. Forme des boulettes et enfourne environ 20 minutes, jusqu’à cuisson complète à cœur."
+        },
+        {
+          name: "Sauté de poulet aux poivrons", aliases: ["poulet poivrons", "poêlée poulet poivron"], servings: 4, category: "Plat", tags: ["Viande", "Légume"],
+          ingredients: [["Blancs de poulet", "600 g"], ["Poivrons", "2"], ["Oignon", "1"], ["Tomates concassées", "300 g"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Coupe le poulet et les légumes. Fais revenir l’oignon et le poulet dans l’huile, puis ajoute les poivrons et les tomates. Laisse mijoter 15 minutes et vérifie que le poulet est cuit à cœur."
+        },
+        {
+          name: "Fajitas de poulet maison", aliases: ["fajitas poulet", "tortillas poulet poivron"], servings: 4, category: "Plat", tags: ["Viande", "Légume", "Féculent"],
+          ingredients: [["Tortillas", "8"], ["Blancs de poulet", "500 g"], ["Poivrons", "2"], ["Oignon", "1"], ["Paprika", "1 c. à café"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Émince le poulet et les légumes. Fais-les revenir avec l’huile et le paprika jusqu’à ce que le poulet soit cuit à cœur et les poivrons tendres. Réchauffe les tortillas selon leur emballage et garnis-les."
+        },
+        {
+          name: "Chili con carne", aliases: ["chili boeuf", "chili haricots rouges"], servings: 4, category: "Plat", tags: ["Viande", "Féculent"],
+          ingredients: [["Bœuf haché", "400 g"], ["Haricots rouges cuits", "400 g"], ["Tomates concassées", "400 g"], ["Oignon", "1"], ["Cumin", "1 c. à café"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Fais revenir l’oignon dans l’huile, puis ajoute le bœuf et cuis-le à cœur. Ajoute les tomates, le cumin et les haricots égouttés. Laisse mijoter 20 minutes en remuant."
+        },
+        {
+          name: "Parmentier de poulet et patate douce", aliases: ["hachis poulet patate douce", "parmentier patate douce"], servings: 4, category: "Plat", tags: ["Viande", "Légume"],
+          ingredients: [["Patates douces", "800 g"], ["Poulet cuit", "400 g"], ["Oignon", "1"], ["Lait", "100 ml"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Épluche et cuis les patates douces dans l’eau jusqu’à ce qu’elles soient tendres, puis écrase-les avec le lait. Fais revenir l’oignon dans l’huile et mélange-le au poulet effiloché. Répartis le poulet dans un plat, couvre de purée et enfourne 20 minutes à 190 °C."
+        },
+        {
+          name: "Omelette pommes de terre et oignon", aliases: ["tortilla pommes de terre", "omelette espagnole"], servings: 4, category: "Plat", tags: ["Végétarien", "Féculent"],
+          ingredients: [["Œufs", "6"], ["Pommes de terre", "500 g"], ["Oignon", "1"], ["Huile d’olive", "2 c. à soupe"]],
+          instructions: "Coupe les pommes de terre en fines tranches et l’oignon en lamelles. Fais-les cuire doucement dans l’huile jusqu’à ce qu’ils soient tendres. Ajoute les œufs battus et cuis à feu doux ; retourne l’omelette avec une assiette pour cuire l’autre face."
+        },
+        {
+          name: "Cabillaud tomate et olives", aliases: ["cabillaud tomate", "poisson tomate olives"], servings: 4, category: "Plat", tags: ["Poisson", "Légume"],
+          ingredients: [["Filets de cabillaud", "4"], ["Tomates concassées", "400 g"], ["Olives dénoyautées", "60 g"], ["Oignon", "1"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Préchauffe le four à 190 °C. Fais revenir l’oignon dans l’huile puis ajoute les tomates et les olives. Verse dans un plat, pose les filets dessus et enfourne 15 à 20 minutes, jusqu’à ce que le poisson soit cuit et se détache facilement."
+        },
+        {
+          name: "Saumon moutarde et épinards", aliases: ["saumon épinards", "saumon moutarde"], servings: 4, category: "Plat", tags: ["Poisson", "Légume"],
+          ingredients: [["Pavés de saumon", "4"], ["Épinards", "400 g"], ["Moutarde", "2 c. à soupe"], ["Crème fraîche", "100 ml"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Préchauffe le four à 190 °C. Mélange la moutarde et la crème, répartis sur le saumon et enfourne 12 à 15 minutes selon son épaisseur, jusqu’à cuisson complète. Fais tomber les épinards dans l’huile et sers avec le poisson."
+        },
+        {
+          name: "Crevettes sautées à l’ail", aliases: ["crevettes ail", "crevettes citron"], servings: 4, category: "Plat", tags: ["Poisson"],
+          ingredients: [["Crevettes décortiquées", "500 g"], ["Gousses d’ail", "2"], ["Citron", "1"], ["Huile d’olive", "2 c. à soupe"], ["Persil", "2 c. à soupe"]],
+          instructions: "Hache l’ail et le persil. Fais revenir l’ail dans l’huile puis ajoute les crevettes. Cuis-les jusqu’à ce qu’elles soient chaudes à cœur, ou opaques et fermes si elles étaient crues. Ajoute le jus du citron et le persil."
+        },
+        {
+          name: "Salade de thon et haricots blancs", aliases: ["salade thon haricots", "thon haricots blancs"], servings: 4, category: "Plat", tags: ["Poisson", "Légume"],
+          ingredients: [["Thon en conserve égoutté", "280 g"], ["Haricots blancs cuits", "400 g"], ["Tomates", "3"], ["Oignon rouge", "1"], ["Huile d’olive", "2 c. à soupe"], ["Citron", "1"]],
+          instructions: "Rince et égoutte les haricots. Coupe les tomates et émince l’oignon. Mélange-les avec le thon, puis assaisonne avec l’huile et le jus du citron."
+        },
+        {
+          name: "Pâtes au thon et citron", aliases: ["pates thon citron", "pâtes au thon"], servings: 4, category: "Plat", tags: ["Poisson", "Féculent"],
+          ingredients: [["Pâtes sèches", "320 g"], ["Thon en conserve égoutté", "280 g"], ["Citron", "1"], ["Crème fraîche", "120 ml"], ["Persil", "2 c. à soupe"]],
+          instructions: "Cuis les pâtes selon le paquet. Réchauffe doucement la crème avec le thon égoutté et le jus du citron. Mélange avec les pâtes et termine avec le persil."
+        },
+        {
+          name: "Tofu sauté aux légumes", aliases: ["tofu légumes", "wok tofu"], servings: 4, category: "Plat", tags: ["Végétarien", "Légume"],
+          ingredients: [["Tofu ferme", "400 g"], ["Carottes", "2"], ["Poivron", "1"], ["Brocoli", "1"], ["Sauce soja", "2 c. à soupe"], ["Huile", "1 c. à soupe"]],
+          instructions: "Coupe le tofu et les légumes en morceaux. Fais revenir le tofu dans l’huile, ajoute les légumes et cuis en remuant jusqu’à ce qu’ils soient tendres. Ajoute la sauce soja en fin de cuisson."
+        },
+        {
+          name: "Riz sauté aux œufs et petits pois", aliases: ["riz oeufs petits pois", "riz sauté végétarien"], servings: 4, category: "Plat", tags: ["Végétarien", "Féculent", "Légume"],
+          ingredients: [["Riz cuit et refroidi", "600 g"], ["Œufs", "4"], ["Petits pois surgelés", "200 g"], ["Carottes", "2"], ["Sauce soja", "2 c. à soupe"], ["Huile", "1 c. à soupe"]],
+          instructions: "Cuis les petits pois et les carottes en dés jusqu’à ce qu’ils soient tendres. Brouille les œufs dans l’huile, ajoute les légumes et le riz conservé au frais, puis réchauffe bien le tout. Termine avec la sauce soja."
+        },
+        {
+          name: "Pâtes au pesto et tomates", aliases: ["pates pesto tomates", "pâtes pesto"], servings: 4, category: "Plat", tags: ["Végétarien", "Féculent", "Légume"],
+          ingredients: [["Pâtes sèches", "320 g"], ["Pesto végétarien", "100 g"], ["Tomates cerises", "250 g"], ["Parmesan végétarien", "40 g"]],
+          instructions: "Cuis les pâtes selon le paquet. Coupe les tomates en deux. Égoutte les pâtes en réservant un peu d’eau de cuisson, puis mélange-les avec le pesto, les tomates et un peu de cette eau. Ajoute le fromage."
+        },
+        {
+          name: "Risotto aux champignons", aliases: ["risotto champignons", "riz crémeux champignons"], servings: 4, category: "Plat", tags: ["Végétarien", "Féculent"],
+          ingredients: [["Riz à risotto", "300 g"], ["Champignons", "300 g"], ["Oignon", "1"], ["Bouillon de légumes", "1 L"], ["Parmesan végétarien", "50 g"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Fais revenir l’oignon et les champignons dans l’huile. Ajoute le riz et remue une minute. Verse le bouillon chaud progressivement, en remuant, jusqu’à ce que le riz soit tendre, environ 20 minutes. Ajoute le fromage."
+        },
+        {
+          name: "Lentilles mijotées aux tomates", aliases: ["lentilles tomate", "mijoté lentilles"], servings: 4, category: "Plat", tags: ["Végétarien", "Légume"],
+          ingredients: [["Lentilles vertes sèches", "250 g"], ["Tomates concassées", "400 g"], ["Carottes", "2"], ["Oignon", "1"], ["Bouillon de légumes", "500 ml"]],
+          instructions: "Rince les lentilles. Coupe les carottes et l’oignon, puis cuis-les avec les lentilles dans le bouillon environ 25 à 30 minutes, jusqu’à ce que les lentilles soient tendres. Ajoute les tomates et laisse mijoter encore 10 minutes."
+        },
+        {
+          name: "Poivrons farcis au riz et haricots", aliases: ["poivrons farcis végétariens", "poivron riz haricots"], servings: 4, category: "Plat", tags: ["Végétarien", "Légume", "Féculent"],
+          ingredients: [["Poivrons", "4"], ["Riz cuit", "300 g"], ["Haricots rouges cuits", "300 g"], ["Tomates concassées", "200 g"], ["Fromage râpé", "80 g"]],
+          instructions: "Préchauffe le four à 190 °C. Coupe les poivrons en deux et retire les graines. Mélange le riz, les haricots égouttés et les tomates, garnis les poivrons et ajoute le fromage. Enfourne environ 30 minutes jusqu’à ce que les poivrons soient tendres."
+        },
+        {
+          name: "Aubergines rôties aux pois chiches", aliases: ["aubergine pois chiches", "aubergines au four"], servings: 4, category: "Plat", tags: ["Végétarien", "Légume"],
+          ingredients: [["Aubergines", "2"], ["Pois chiches cuits", "400 g"], ["Tomates concassées", "400 g"], ["Oignon", "1"], ["Huile d’olive", "2 c. à soupe"]],
+          instructions: "Préchauffe le four à 200 °C. Coupe les aubergines en dés, mélange-les avec l’huile et enfourne 25 minutes. Fais mijoter l’oignon et les tomates 10 minutes, ajoute les pois chiches égouttés et les aubergines, puis réchauffe."
+        },
+        {
+          name: "Gratin brocoli et pommes de terre", aliases: ["gratin brocoli pomme de terre", "brocoli gratiné"], servings: 4, category: "Plat", tags: ["Végétarien", "Légume", "Féculent"],
+          ingredients: [["Brocoli", "500 g"], ["Pommes de terre", "600 g"], ["Crème fraîche", "200 ml"], ["Fromage râpé", "100 g"]],
+          instructions: "Préchauffe le four à 190 °C. Cuis les pommes de terre en rondelles et les fleurettes de brocoli dans l’eau jusqu’à ce qu’elles soient presque tendres. Égoutte, dispose dans un plat, ajoute la crème et le fromage, puis enfourne 20 minutes."
+        },
+        {
+          name: "Galettes de pois chiches", aliases: ["galette pois chiche", "steak pois chiches"], servings: 4, category: "Plat", tags: ["Végétarien"],
+          ingredients: [["Pois chiches cuits", "400 g"], ["Œuf", "1"], ["Chapelure", "50 g"], ["Oignon", "1"], ["Cumin", "1 c. à café"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Écrase les pois chiches égouttés avec l’oignon finement haché, l’œuf, la chapelure et le cumin. Forme huit galettes. Fais-les dorer à la poêle avec l’huile, quelques minutes de chaque côté, jusqu’à cuisson complète."
+        },
+        {
+          name: "Salade de pois chiches et concombre", aliases: ["salade pois chiches concombre", "salade pois chiche"], servings: 4, category: "Entrée", tags: ["Végétarien", "Légume"],
+          ingredients: [["Pois chiches cuits", "400 g"], ["Concombre", "1"], ["Tomates", "3"], ["Citron", "1"], ["Huile d’olive", "2 c. à soupe"], ["Persil", "2 c. à soupe"]],
+          instructions: "Rince et égoutte les pois chiches. Coupe le concombre et les tomates, puis mélange-les aux pois chiches. Ajoute le jus du citron, l’huile et le persil."
+        },
+        {
+          name: "Salade de betteraves et feta", aliases: ["betterave feta", "salade betteraves fromage"], servings: 4, category: "Entrée", tags: ["Végétarien", "Légume"],
+          ingredients: [["Betteraves cuites", "400 g"], ["Feta", "120 g"], ["Noix", "40 g"], ["Huile d’olive", "2 c. à soupe"], ["Vinaigre", "1 c. à soupe"]],
+          instructions: "Coupe les betteraves en dés et émiette la feta. Mélange l’huile et le vinaigre, verse sur les betteraves, puis ajoute la feta et les noix concassées."
+        },
+        {
+          name: "Velouté de courgettes", aliases: ["soupe courgette", "velouté courgette"], servings: 4, category: "Entrée", tags: ["Végétarien", "Légume"],
+          ingredients: [["Courgettes", "800 g"], ["Pomme de terre", "1"], ["Oignon", "1"], ["Bouillon de légumes", "700 ml"], ["Crème fraîche", "80 ml"]],
+          instructions: "Coupe les légumes et cuis-les dans le bouillon environ 20 minutes, jusqu’à ce qu’ils soient tendres. Mixe avec la crème, en ajustant la quantité de bouillon selon la texture souhaitée."
+        },
+        {
+          name: "Soupe de tomates et basilic", aliases: ["soupe tomate", "velouté tomate basilic"], servings: 4, category: "Entrée", tags: ["Végétarien", "Légume"],
+          ingredients: [["Tomates concassées", "800 g"], ["Oignon", "1"], ["Bouillon de légumes", "400 ml"], ["Basilic", "1 poignée"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Fais revenir l’oignon émincé dans l’huile. Ajoute les tomates et le bouillon, puis laisse mijoter 20 minutes. Ajoute le basilic et mixe avant de servir."
+        },
+        {
+          name: "Salade de carottes et orange", aliases: ["carottes orange", "salade carotte orange"], servings: 4, category: "Entrée", tags: ["Végétarien", "Légume", "Fruit"],
+          ingredients: [["Carottes", "4"], ["Oranges", "2"], ["Huile d’olive", "1 c. à soupe"], ["Jus de citron", "1 c. à soupe"]],
+          instructions: "Râpe les carottes et coupe les oranges pelées en morceaux. Mélange avec l’huile et le jus de citron, puis sers frais."
+        },
+        {
+          name: "Œufs brouillés aux tomates", aliases: ["oeufs brouillés tomate", "oeufs tomate"], servings: 2, category: "Petit-déjeuner", tags: ["Végétarien", "Petit-déjeuner"],
+          ingredients: [["Œufs", "4"], ["Tomates", "2"], ["Lait", "2 c. à soupe"], ["Huile d’olive", "1 c. à café"]],
+          instructions: "Coupe les tomates et fais-les revenir dans l’huile. Bats les œufs avec le lait, verse dans la poêle et mélange à feu doux jusqu’à obtenir la cuisson souhaitée."
+        },
+        {
+          name: "Overnight oats pomme et cannelle", aliases: ["avoine pomme cannelle", "porridge froid pomme"], servings: 2, category: "Petit-déjeuner", tags: ["Végétarien", "Petit-déjeuner", "Fruit"],
+          ingredients: [["Flocons d’avoine", "100 g"], ["Lait", "200 ml"], ["Yaourt nature", "150 g"], ["Pomme", "1"], ["Cannelle", "1 pincée"]],
+          instructions: "Mélange l’avoine, le lait, le yaourt et la cannelle dans deux contenants. Couvre et laisse au réfrigérateur pendant la nuit. Ajoute la pomme coupée en dés au moment de servir."
+        },
+        {
+          name: "Smoothie poire et banane", aliases: ["smoothie poire banane", "boisson poire banane"], servings: 2, category: "Boisson", tags: ["Végétarien", "Smoothie", "Fruit"],
+          ingredients: [["Poires", "2"], ["Banane", "1"], ["Lait", "200 ml"], ["Yaourt nature", "125 g"]],
+          instructions: "Pèle et coupe les fruits. Mixe-les avec le lait et le yaourt jusqu’à obtenir une texture lisse. Sers immédiatement."
+        },
+        {
+          name: "Pudding de chia aux fruits rouges", aliases: ["chia fruits rouges", "pudding graines de chia"], servings: 2, category: "Petit-déjeuner", tags: ["Végétarien", "Petit-déjeuner", "Fruit"],
+          ingredients: [["Graines de chia", "40 g"], ["Lait", "250 ml"], ["Fruits rouges", "150 g"], ["Miel", "1 c. à café"]],
+          instructions: "Mélange les graines de chia avec le lait et le miel. Laisse épaissir au réfrigérateur au moins 4 heures, en remuant une fois au début. Répartis dans deux bols et ajoute les fruits rouges."
+        },
+        {
+          name: "Bananes au four et chocolat", aliases: ["banane chocolat four", "banane chocolat"], servings: 4, category: "Dessert", tags: ["Végétarien", "Dessert", "Fruit"],
+          ingredients: [["Bananes", "4"], ["Chocolat noir", "60 g"], ["Amandes effilées", "20 g"]],
+          instructions: "Préchauffe le four à 180 °C. Coupe les bananes pelées en deux dans la longueur et dépose-les dans un plat. Ajoute le chocolat en morceaux et les amandes, puis enfourne 10 minutes."
+        },
+        {
+          name: "Compote pommes et abricots", aliases: ["compote pomme abricot", "compote abricots"], servings: 4, category: "Dessert", tags: ["Végétarien", "Dessert", "Fruit"],
+          ingredients: [["Pommes", "4"], ["Abricots", "6"], ["Eau", "100 ml"]],
+          instructions: "Pèle les pommes, retire les noyaux des abricots et coupe les fruits. Cuis-les à couvert avec l’eau environ 20 minutes, jusqu’à ce qu’ils soient tendres. Écrase ou mixe selon la texture souhaitée."
+        },
+        {
+          name: "Salade de fruits au citron vert", aliases: ["salade fruits citron vert", "fruits frais citron"], servings: 4, category: "Dessert", tags: ["Végétarien", "Dessert", "Fruit"],
+          ingredients: [["Pommes", "2"], ["Oranges", "2"], ["Kiwis", "2"], ["Citron vert", "1"]],
+          instructions: "Pèle les oranges et les kiwis, puis coupe tous les fruits en morceaux. Mélange-les avec le jus du citron vert et garde au frais jusqu’au service."
+        },
+        {
+          name: "Poulet au four et carottes", aliases: ["poulet carottes au four", "poulet carottes"], servings: 4, category: "Plat", tags: ["Viande", "Légume"],
+          ingredients: [["Cuisses de poulet", "4"], ["Carottes", "600 g"], ["Oignon", "1"], ["Huile d’olive", "2 c. à soupe"], ["Thym", "1 c. à café"]],
+          instructions: "Préchauffe le four à 200 °C. Coupe les carottes et l’oignon, mélange-les avec l’huile et le thym, puis dispose-les autour du poulet dans un plat. Enfourne environ 40 minutes et vérifie que le poulet est cuit à cœur."
+        },
+        {
+          name: "Poulet aux tomates et courgettes", aliases: ["poulet courgette tomate", "poulet légumes mijotés"], servings: 4, category: "Plat", tags: ["Viande", "Légume"],
+          ingredients: [["Blancs de poulet", "600 g"], ["Courgettes", "2"], ["Tomates concassées", "400 g"], ["Oignon", "1"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Coupe le poulet et les légumes. Fais revenir l’oignon et le poulet dans l’huile, ajoute les courgettes et les tomates, puis laisse mijoter environ 20 minutes. Vérifie que le poulet est cuit à cœur."
+        },
+        {
+          name: "Dinde au curry et lait de coco", aliases: ["curry de dinde", "dinde coco"], servings: 4, category: "Plat", tags: ["Viande"],
+          ingredients: [["Escalopes de dinde", "600 g"], ["Lait de coco", "200 ml"], ["Oignon", "1"], ["Curry doux", "2 c. à café"], ["Huile", "1 c. à soupe"]],
+          instructions: "Émince la dinde et l’oignon. Fais-les revenir dans l’huile, ajoute le curry et le lait de coco, puis laisse mijoter 15 minutes. Vérifie que la dinde est cuite à cœur."
+        },
+        {
+          name: "Bœuf sauté au brocoli", aliases: ["boeuf brocoli", "bœuf et brocoli"], servings: 4, category: "Plat", tags: ["Viande", "Légume"],
+          ingredients: [["Bœuf à émincer", "500 g"], ["Brocoli", "500 g"], ["Sauce soja", "2 c. à soupe"], ["Huile", "1 c. à soupe"], ["Gousse d’ail", "1"]],
+          instructions: "Cuis les fleurettes de brocoli dans l’eau jusqu’à ce qu’elles soient tendres, puis égoutte-les. Fais revenir le bœuf émincé et l’ail dans l’huile, ajoute le brocoli et la sauce soja, puis réchauffe le tout."
+        },
+        {
+          name: "Poisson blanc au citron", aliases: ["filet poisson citron", "poisson citron four"], servings: 4, category: "Plat", tags: ["Poisson"],
+          ingredients: [["Filets de poisson blanc", "4"], ["Citron", "1"], ["Huile d’olive", "2 c. à soupe"], ["Persil", "2 c. à soupe"]],
+          instructions: "Préchauffe le four à 190 °C. Place les filets dans un plat, ajoute l’huile et le jus de citron, puis enfourne 15 à 20 minutes selon l’épaisseur, jusqu’à ce que la chair soit cuite et se détache facilement. Ajoute le persil."
+        },
+        {
+          name: "Tartines de thon et fromage frais", aliases: ["tartine thon fromage frais", "toast thon"], servings: 2, category: "Entrée", tags: ["Poisson", "Féculent"],
+          ingredients: [["Pain complet", "4 tranches"], ["Thon en conserve égoutté", "140 g"], ["Fromage frais", "80 g"], ["Jus de citron", "1 c. à soupe"]],
+          instructions: "Mélange le thon égoutté, le fromage frais et le jus de citron. Fais griller le pain puis répartis la préparation dessus."
+        },
+        {
+          name: "Salade de riz au thon", aliases: ["salade riz thon", "riz thon froid"], servings: 4, category: "Plat", tags: ["Poisson", "Féculent", "Légume"],
+          ingredients: [["Riz cru", "240 g"], ["Thon en conserve égoutté", "280 g"], ["Maïs égoutté", "150 g"], ["Tomates", "2"], ["Huile d’olive", "2 c. à soupe"]],
+          instructions: "Cuis le riz selon le paquet, refroidis-le rapidement et conserve-le au frais. Coupe les tomates, puis mélange-les avec le riz, le thon, le maïs et l’huile. Sers frais."
+        },
+        {
+          name: "Gratin de chou-fleur", aliases: ["chou fleur gratiné", "gratin chou fleur"], servings: 4, category: "Accompagnement", tags: ["Végétarien", "Légume"],
+          ingredients: [["Chou-fleur", "800 g"], ["Lait", "300 ml"], ["Farine", "25 g"], ["Beurre", "25 g"], ["Fromage râpé", "80 g"]],
+          instructions: "Cuis les fleurettes de chou-fleur dans l’eau jusqu’à ce qu’elles soient tendres et égoutte-les. Fais fondre le beurre, ajoute la farine puis le lait progressivement en remuant jusqu’à épaississement. Verse sur le chou-fleur, ajoute le fromage et enfourne 20 minutes à 190 °C."
+        },
+        {
+          name: "Courgettes farcies aux lentilles", aliases: ["courgette farcie lentilles", "courgettes farcies végétariennes"], servings: 4, category: "Plat", tags: ["Végétarien", "Légume"],
+          ingredients: [["Courgettes", "4"], ["Lentilles cuites", "400 g"], ["Tomates concassées", "200 g"], ["Oignon", "1"], ["Fromage râpé", "80 g"]],
+          instructions: "Coupe les courgettes en deux et creuse légèrement leur centre. Mélange les lentilles égouttées, l’oignon haché et les tomates, puis garnis les courgettes et ajoute le fromage. Enfourne environ 35 minutes à 190 °C, jusqu’à ce qu’elles soient tendres."
+        },
+        {
+          name: "Curry de légumes au lait de coco", aliases: ["curry légumes coco", "curry vegetarien"], servings: 4, category: "Plat", tags: ["Végétarien", "Légume"],
+          ingredients: [["Carottes", "3"], ["Courgettes", "2"], ["Pois chiches cuits", "300 g"], ["Lait de coco", "250 ml"], ["Curry doux", "2 c. à café"], ["Huile", "1 c. à soupe"]],
+          instructions: "Coupe les légumes et fais-les revenir dans l’huile. Ajoute le curry et le lait de coco, couvre et laisse mijoter jusqu’à ce que les légumes soient tendres. Ajoute les pois chiches égouttés et réchauffe quelques minutes."
+        },
+        {
+          name: "Pâtes aux épinards et fromage frais", aliases: ["pates épinards fromage", "pâtes épinards"], servings: 4, category: "Plat", tags: ["Végétarien", "Féculent", "Légume"],
+          ingredients: [["Pâtes sèches", "320 g"], ["Épinards", "300 g"], ["Fromage frais", "150 g"], ["Gousse d’ail", "1"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Cuis les pâtes selon le paquet. Fais revenir l’ail et les épinards dans l’huile, puis ajoute le fromage frais et un peu d’eau de cuisson. Mélange avec les pâtes égouttées."
+        },
+        {
+          name: "Riz aux lentilles et oignons", aliases: ["riz lentilles", "riz lentilles oignons"], servings: 4, category: "Plat", tags: ["Végétarien", "Féculent"],
+          ingredients: [["Riz cru", "240 g"], ["Lentilles vertes sèches", "200 g"], ["Oignons", "2"], ["Huile d’olive", "2 c. à soupe"], ["Cumin", "1 c. à café"]],
+          instructions: "Cuis séparément le riz et les lentilles selon leurs emballages. Fais dorer les oignons émincés dans l’huile, puis ajoute le cumin. Mélange avec le riz et les lentilles égouttées."
+        },
+        {
+          name: "Pommes de terre rôties au paprika", aliases: ["pommes de terre paprika", "patates au four"], servings: 4, category: "Accompagnement", tags: ["Végétarien", "Féculent"],
+          ingredients: [["Pommes de terre", "800 g"], ["Huile d’olive", "2 c. à soupe"], ["Paprika", "1 c. à café"], ["Herbes séchées", "1 c. à café"]],
+          instructions: "Préchauffe le four à 200 °C. Coupe les pommes de terre en morceaux, mélange-les avec l’huile, le paprika et les herbes. Étale sur une plaque et cuis 35 à 45 minutes, en retournant à mi-cuisson."
+        },
+        {
+          name: "Patates douces rôties au cumin", aliases: ["patate douce cumin", "patate douce au four"], servings: 4, category: "Accompagnement", tags: ["Végétarien", "Féculent"],
+          ingredients: [["Patates douces", "800 g"], ["Huile d’olive", "2 c. à soupe"], ["Cumin", "1 c. à café"]],
+          instructions: "Préchauffe le four à 200 °C. Coupe les patates douces en dés et mélange-les avec l’huile et le cumin. Répartis sur une plaque et cuis environ 30 minutes jusqu’à ce qu’elles soient tendres."
+        },
+        {
+          name: "Semoule aux légumes rôtis", aliases: ["semoule légumes", "couscous légumes rôtis"], servings: 4, category: "Plat", tags: ["Végétarien", "Féculent", "Légume"],
+          ingredients: [["Semoule de couscous", "250 g"], ["Courgettes", "2"], ["Poivrons", "2"], ["Pois chiches cuits", "300 g"], ["Huile d’olive", "2 c. à soupe"]],
+          instructions: "Coupe les légumes, mélange-les avec l’huile et fais-les rôtir environ 25 minutes à 200 °C. Prépare la semoule selon le paquet et réchauffe les pois chiches égouttés. Mélange le tout."
+        },
+        {
+          name: "Salade de pâtes mozzarella et tomates", aliases: ["salade pâtes mozzarella", "salade pates tomate"], servings: 4, category: "Plat", tags: ["Végétarien", "Féculent", "Légume"],
+          ingredients: [["Pâtes sèches", "300 g"], ["Mozzarella", "200 g"], ["Tomates cerises", "300 g"], ["Basilic", "1 poignée"], ["Huile d’olive", "2 c. à soupe"]],
+          instructions: "Cuis les pâtes selon le paquet, refroidis-les rapidement et garde-les au frais. Coupe les tomates et la mozzarella. Mélange avec les pâtes, le basilic et l’huile."
+        },
+        {
+          name: "Salade de concombre au yaourt", aliases: ["concombre yaourt", "salade concombre sauce yaourt"], servings: 4, category: "Entrée", tags: ["Végétarien", "Légume"],
+          ingredients: [["Concombres", "2"], ["Yaourt nature", "150 g"], ["Jus de citron", "1 c. à soupe"], ["Menthe", "1 c. à soupe"]],
+          instructions: "Coupe les concombres en dés. Mélange le yaourt avec le citron et la menthe, puis verse sur les concombres. Sers frais."
+        },
+        {
+          name: "Velouté de carottes au cumin", aliases: ["soupe carotte cumin", "velouté carottes"], servings: 4, category: "Entrée", tags: ["Végétarien", "Légume"],
+          ingredients: [["Carottes", "800 g"], ["Oignon", "1"], ["Bouillon de légumes", "800 ml"], ["Cumin", "1 c. à café"], ["Huile d’olive", "1 c. à soupe"]],
+          instructions: "Fais revenir l’oignon dans l’huile, ajoute les carottes coupées, le cumin et le bouillon. Laisse mijoter environ 25 minutes, jusqu’à ce que les carottes soient tendres, puis mixe."
+        },
+        {
+          name: "Soupe de brocoli", aliases: ["velouté brocoli", "soupe brocolis"], servings: 4, category: "Entrée", tags: ["Végétarien", "Légume"],
+          ingredients: [["Brocoli", "600 g"], ["Pomme de terre", "1"], ["Oignon", "1"], ["Bouillon de légumes", "700 ml"], ["Crème fraîche", "80 ml"]],
+          instructions: "Coupe les légumes et cuis-les dans le bouillon environ 20 minutes, jusqu’à ce qu’ils soient tendres. Mixe avec la crème, en ajustant la quantité de bouillon selon la texture souhaitée."
+        },
+        {
+          name: "Champignons farcis au fromage frais", aliases: ["champignons farcis", "champignon fromage frais"], servings: 4, category: "Entrée", tags: ["Végétarien", "Légume"],
+          ingredients: [["Gros champignons", "12"], ["Fromage frais", "150 g"], ["Gousse d’ail", "1"], ["Persil", "2 c. à soupe"]],
+          instructions: "Préchauffe le four à 190 °C. Retire les pieds des champignons et hache-les avec l’ail et le persil. Mélange au fromage frais, garnis les chapeaux et enfourne 20 minutes."
+        },
+        {
+          name: "Œufs cocotte aux épinards", aliases: ["oeuf cocotte épinards", "oeufs épinards au four"], servings: 4, category: "Plat", tags: ["Végétarien", "Légume"],
+          ingredients: [["Œufs", "4"], ["Épinards", "300 g"], ["Crème fraîche", "100 ml"], ["Fromage râpé", "40 g"]],
+          instructions: "Préchauffe le four à 180 °C. Fais tomber les épinards, répartis-les dans quatre ramequins avec la crème, puis casse un œuf dans chacun et ajoute le fromage. Place les ramequins dans un plat avec de l’eau chaude et cuis jusqu’à ce que les œufs soient cuits."
+        },
+        {
+          name: "Tartines de ricotta et tomates", aliases: ["tartine ricotta tomate", "toast tomate fromage"], servings: 2, category: "Petit-déjeuner", tags: ["Végétarien", "Féculent", "Légume"],
+          ingredients: [["Pain complet", "4 tranches"], ["Ricotta", "120 g"], ["Tomates", "2"], ["Huile d’olive", "1 c. à café"]],
+          instructions: "Fais griller le pain, étale la ricotta et ajoute les tomates coupées en rondelles. Termine avec l’huile d’olive."
+        },
+        {
+          name: "Bol de fromage blanc et banane", aliases: ["fromage blanc banane", "bol banane avoine"], servings: 2, category: "Petit-déjeuner", tags: ["Végétarien", "Petit-déjeuner", "Fruit"],
+          ingredients: [["Fromage blanc", "300 g"], ["Bananes", "2"], ["Flocons d’avoine", "40 g"], ["Noix", "20 g"]],
+          instructions: "Répartis le fromage blanc dans deux bols. Ajoute les bananes en rondelles, les flocons d’avoine et les noix concassées."
+        },
+        {
+          name: "Porridge pomme et noix", aliases: ["porridge pomme noix", "avoine pomme noix"], servings: 2, category: "Petit-déjeuner", tags: ["Végétarien", "Petit-déjeuner", "Fruit"],
+          ingredients: [["Flocons d’avoine", "100 g"], ["Lait", "400 ml"], ["Pomme", "1"], ["Noix", "30 g"]],
+          instructions: "Fais cuire les flocons dans le lait à feu doux environ 5 minutes en remuant. Répartis dans deux bols et ajoute la pomme en dés et les noix concassées."
+        },
+        {
+          name: "Smoothie banane et myrtilles", aliases: ["smoothie myrtille banane", "smoothie fruits bleus"], servings: 2, category: "Boisson", tags: ["Végétarien", "Smoothie", "Fruit"],
+          ingredients: [["Banane", "1"], ["Myrtilles", "150 g"], ["Lait", "200 ml"], ["Yaourt nature", "125 g"]],
+          instructions: "Coupe la banane et mixe-la avec les myrtilles, le lait et le yaourt jusqu’à obtenir une texture lisse. Sers immédiatement."
+        },
+        {
+          name: "Milkshake banane cacao", aliases: ["milkshake chocolat banane", "boisson banane cacao"], servings: 2, category: "Boisson", tags: ["Végétarien", "Fruit"],
+          ingredients: [["Bananes", "2"], ["Lait", "350 ml"], ["Cacao non sucré", "2 c. à café"]],
+          instructions: "Pèle les bananes et mixe-les avec le lait et le cacao. Sers immédiatement."
+        },
+        {
+          name: "Pommes poêlées à la cannelle", aliases: ["pomme poêlée cannelle", "pommes chaudes cannelle"], servings: 4, category: "Dessert", tags: ["Végétarien", "Dessert", "Fruit"],
+          ingredients: [["Pommes", "4"], ["Beurre", "20 g"], ["Cannelle", "1 c. à café"]],
+          instructions: "Coupe les pommes en quartiers. Fais fondre le beurre dans une poêle, ajoute les pommes et la cannelle, puis cuis à feu moyen jusqu’à ce qu’elles soient tendres."
+        },
+        {
+          name: "Yaourt aux poires et amandes", aliases: ["yaourt poire amande", "dessert poires yaourt"], servings: 4, category: "Dessert", tags: ["Végétarien", "Dessert", "Fruit"],
+          ingredients: [["Yaourts nature", "4"], ["Poires", "2"], ["Amandes effilées", "40 g"]],
+          instructions: "Coupe les poires en petits morceaux. Répartis les yaourts dans quatre bols, puis ajoute les poires et les amandes."
+        },
+        {
+          name: "Compote pommes et bananes", aliases: ["compote pomme banane", "compote banane"], servings: 4, category: "Dessert", tags: ["Végétarien", "Dessert", "Fruit"],
+          ingredients: [["Pommes", "4"], ["Bananes", "2"], ["Eau", "100 ml"]],
+          instructions: "Pèle et coupe les fruits. Fais cuire les pommes avec l’eau à couvert environ 15 minutes, ajoute les bananes et poursuis 5 minutes. Écrase ou mixe selon la texture souhaitée."
+        },
+        {
+          name: "Fromage blanc aux fraises", aliases: ["fromage blanc fraise", "dessert fraises fromage blanc"], servings: 4, category: "Dessert", tags: ["Végétarien", "Dessert", "Fruit"],
+          ingredients: [["Fromage blanc", "500 g"], ["Fraises", "300 g"], ["Miel", "2 c. à café"]],
+          instructions: "Lave et équeute les fraises, puis coupe-les. Répartis le fromage blanc dans quatre bols, ajoute les fraises et le miel."
+        },
       ];
       const recipeTaxonomy = {
         "Riz au lait": ["Dessert", ["Féculent"]],
@@ -7934,24 +8801,75 @@
     let currentModelSource = "opengym";
     let mixer = null;
     let currentAction = null;
-    let isPlaying = true;
+    let isPlaying = false;
     let lastExerciseCoachPhase = "";
+    let lastExerciseCoachSet = 0;
+    let lastExerciseCoachReps = 0;
+    let lastExerciseCoachRunning = false;
     let loadRequest = 0;
     let modelHeight = 1.7;
     let modelViewHint = "front";
     let resizeObserver = null;
     let deskBreakGltfPromise = null;
     const clock = { value: null };
+    window.nutripulseExerciseModelRepInProgress = false;
+    window.nutripulseExerciseModelAvailability = "unavailable";
+    function playExerciseModelRepetition() {
+      if (!currentAction || !three || window.nutripulseExerciseModelRepInProgress) return false;
+      currentAction.stop();
+      currentAction.reset();
+      currentAction.setLoop(three.LoopOnce, 1);
+      currentAction.clampWhenFinished = true;
+      currentAction.play();
+      currentAction.paused = false;
+      window.nutripulseExerciseModelRepInProgress = true;
+      isPlaying = true;
+      playButton.textContent = "Ⅱ Mouvement en cours";
+      playButton.setAttribute("aria-pressed", "true");
+      return true;
+    }
     function syncExerciseModelToTimer(state = window.nutripulseExerciseGuidedTimerState) {
       if (!currentAction || !state) return;
       const phaseKey = `${state.phase}:${state.currentSet}`;
-      if (["prep", "rest", "done"].includes(state.phase) && phaseKey !== lastExerciseCoachPhase) {
-        currentAction.reset();
+      const phaseChanged = phaseKey !== lastExerciseCoachPhase;
+      const repetitions = Number(state.repsCompleted) || 0;
+      const newRepetition = state.phase === "work" && state.running && !state.timed &&
+        state.currentSet === lastExerciseCoachSet && repetitions > lastExerciseCoachReps;
+      const needsRepetition = state.phase === "work" && state.running && !state.timed &&
+        repetitions < Number(state.repsTarget);
+      if (state.phase === "work" && state.timed) {
+        if (phaseChanged) {
+          currentAction.stop();
+          currentAction.reset();
+          currentAction.setLoop(three.LoopRepeat, Infinity);
+          currentAction.clampWhenFinished = false;
+          currentAction.play();
+        }
+        window.nutripulseExerciseModelRepInProgress = false;
+        isPlaying = state.running;
+        currentAction.paused = !isPlaying;
+      } else if (state.phase !== "work") {
+        if (phaseChanged || window.nutripulseExerciseModelRepInProgress) {
+          currentAction.stop();
+          currentAction.reset();
+          window.nutripulseExerciseModelRepInProgress = false;
+        }
+        isPlaying = false;
+        currentAction.paused = true;
+      } else if (needsRepetition && !window.nutripulseExerciseModelRepInProgress &&
+          (phaseChanged || newRepetition || !lastExerciseCoachRunning)) {
+        playExerciseModelRepetition();
+      } else {
+        isPlaying = Boolean(state.running && window.nutripulseExerciseModelRepInProgress);
+        currentAction.paused = !isPlaying;
       }
       lastExerciseCoachPhase = phaseKey;
-      isPlaying = state.phase === "ready" || (state.phase === "work" && state.running);
-      currentAction.paused = !isPlaying;
-      playButton.textContent = isPlaying ? "Ⅱ Pause" : "▶ Lecture";
+      lastExerciseCoachSet = state.currentSet;
+      lastExerciseCoachReps = repetitions;
+      lastExerciseCoachRunning = state.running;
+      playButton.textContent = window.nutripulseExerciseModelRepInProgress
+        ? isPlaying ? "Ⅱ Mouvement en cours" : "▶ Reprendre le mouvement"
+        : isPlaying ? "Ⅱ Pause" : "▶ Lecture";
       playButton.setAttribute("aria-pressed", String(isPlaying));
       repeatButton.disabled = ["prep", "work", "rest"].includes(state.phase);
     }
@@ -7979,6 +8897,11 @@
       controlsPanel.hidden = true;
       document.querySelector("#exerciseMuscleLegend").hidden = true;
       status.textContent = message;
+    }
+
+    function setExerciseModelAvailability(availability) {
+      window.nutripulseExerciseModelAvailability = availability;
+      window.dispatchEvent(new Event("nutripulse:exercise-model-status"));
     }
 
     function resizeExerciseModel() {
@@ -8060,6 +8983,12 @@
       currentModelSharesResources = false;
       mixer = null;
       currentAction = null;
+      window.nutripulseExerciseModelRepInProgress = false;
+      lastExerciseCoachPhase = "";
+      lastExerciseCoachSet = 0;
+      lastExerciseCoachReps = 0;
+      lastExerciseCoachRunning = false;
+      isPlaying = false;
     }
 
     function createExerciseChair() {
@@ -8186,7 +9115,11 @@
     async function loadExerciseModel(exercise, muscleHighlights) {
       const request = ++loadRequest;
       releaseCurrentModel();
-      if (!exercise.modelId && !exercise.animationClip) return;
+      if (!exercise.modelId && !exercise.animationClip) {
+        setExerciseModelAvailability("unavailable");
+        return;
+      }
+      setExerciseModelAvailability("loading");
       const isDeskBreak = Boolean(exercise.animationClip);
       currentModelSource = isDeskBreak ? "deskbreak" : "opengym";
       modelViewHint = exercise.modelView || "full";
@@ -8197,6 +9130,7 @@
       if (request !== loadRequest) return;
       if (!modules) {
         showExerciseModelFallback("Le moteur 3D n’a pas pu démarrer. La photo fixe reste affichée.");
+        setExerciseModelAvailability("unavailable");
         return;
       }
       try {
@@ -8250,12 +9184,22 @@
         currentModelSharesResources = isDeskBreak;
         mixer = new three.AnimationMixer(model);
         currentAction = mixer.clipAction(animation);
-        currentAction.setLoop(three.LoopRepeat, Infinity);
-        currentAction.play();
+        currentAction.setLoop(three.LoopOnce, 1);
+        currentAction.clampWhenFinished = true;
+        currentAction.paused = true;
+        mixer.addEventListener("finished", event => {
+          if (event.action !== currentAction || !window.nutripulseExerciseModelRepInProgress) return;
+          window.nutripulseExerciseModelRepInProgress = false;
+          isPlaying = false;
+          currentAction.paused = true;
+          playButton.textContent = "▶ Lecture";
+          playButton.setAttribute("aria-pressed", "false");
+          window.dispatchEvent(new Event("nutripulse:exercise-model-repetition-finished"));
+        });
         if (exercise.modelChair) createExerciseChair();
-        isPlaying = true;
-        playButton.textContent = "Ⅱ Pause";
-        playButton.setAttribute("aria-pressed", "true");
+        isPlaying = false;
+        playButton.textContent = "▶ Lecture";
+        playButton.setAttribute("aria-pressed", "false");
         stage.hidden = false;
         controlsPanel.hidden = false;
         document.querySelector("#exerciseMuscleLegend").hidden = muscleHighlightCount === 0;
@@ -8278,6 +9222,7 @@
         status.textContent = isDeskBreak
           ? `Mouvement réel chargé sur mannequin 3D simplifié, sans charge représentée. Fais glisser le modèle pour le tourner.${muscleStatus}`
           : `Animation réelle chargée. Fais glisser le modèle pour le tourner.${muscleStatus}`;
+        setExerciseModelAvailability("ready");
         syncExerciseModelToTimer();
       } catch (error) {
         if (request !== loadRequest) return;
@@ -8285,6 +9230,7 @@
         showExerciseModelFallback(error.message.includes("séquence animée") || error.message.includes("est absente")
           ? "L’animation correspondante est indisponible ; la photo fixe est affichée."
           : "Le modèle 3D est indisponible (réseau ou WebGL). La photo fixe reste affichée.");
+        setExerciseModelAvailability("unavailable");
       }
     }
 
@@ -8303,19 +9249,11 @@
         document.querySelector("#exerciseGuidedTimerStart").click();
         return;
       }
-      isPlaying = !isPlaying;
-      currentAction.paused = !isPlaying;
-      playButton.textContent = isPlaying ? "Ⅱ Pause" : "▶ Lecture";
-      playButton.setAttribute("aria-pressed", String(isPlaying));
+      playExerciseModelRepetition();
     });
     repeatButton.addEventListener("click", () => {
       if (!currentAction) return;
-      currentAction.reset();
-      currentAction.setLoop(three.LoopRepeat, Infinity);
-      currentAction.play();
-      isPlaying = true;
-      playButton.textContent = "Ⅱ Pause";
-      playButton.setAttribute("aria-pressed", "true");
+      playExerciseModelRepetition();
     });
     rotateButton.addEventListener("click", () => {
       if (!orbitControls) return;

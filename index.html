@@ -85,7 +85,7 @@
       text-decoration: none;
     }
 
-    .brand-logo { display: block; width: 168px; height: auto; aspect-ratio: 176 / 77; object-fit: contain; object-position: left center; filter: drop-shadow(0 0 5px rgba(53, 178, 255, .4)); }
+    .brand-logo { display: block; width: 168px; max-width: 100%; height: auto; object-fit: contain; object-position: left center; filter: drop-shadow(0 0 5px rgba(53, 178, 255, .4)); }
 
     .side-nav { display: grid; flex: 1; align-content: center; gap: 9px; margin-top: 14px; }
     .nav-link {
@@ -1242,7 +1242,7 @@
     }
     @media (max-width: 820px) {
       .sidebar { position: sticky; inset: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; width: 100%; height: auto; padding: 10px 13px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .brand-logo { width: 136px; }
+      .brand-logo { width: clamp(136px, 42vw, 160px); }
       .side-nav { grid-column: 1 / -1; display: flex; flex: 0 0 auto; align-content: initial; gap: 5px; margin-top: 9px; overflow-x: auto; scrollbar-width: thin; }
       .mobile-back-button { grid-column: 2; grid-row: 1; display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 5px; padding: 6px 11px; border: 1px solid rgba(137, 197, 255, .5); border-radius: 12px; color: #f2f6ff; background: linear-gradient(145deg, #17365f, #0a1a33); font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; touch-action: manipulation; }
       .mobile-back-button:disabled { color: #8394ad; border-color: rgba(137, 197, 255, .2); background: #0a1830; box-shadow: none; cursor: default; opacity: .7; }
@@ -2134,7 +2134,7 @@
                   <div class="recipe-copy"><h3>Bowl quinoa &amp; avocat</h3><p>20 min · déjeuner · env. 480 kcal</p><details class="recipe-details"><summary>Voir la recette</summary><p>Ingrédients : quinoa cuit, avocat, pois chiches, tomates, concombre et citron. Assemble les ingrédients, assaisonne avec citron et huile d’olive, puis sers frais.</p></details></div>
                 </article>
                 <article class="recipe-card">
-                  <img class="food-photo" src="assets/recipe-toast-avocado.jpg" alt="Pancakes aux fruits rouges" loading="lazy">
+                  <img class="food-photo" src="assets/recipe-toast-avocado.jpg" alt="Toast avec œuf, avocat et tomates" loading="lazy">
                   <div class="recipe-copy"><h3>Toast œuf &amp; avocat</h3><p>15 min · petit-déjeuner · env. 360 kcal</p><details class="recipe-details"><summary>Voir la recette</summary><p>Ingrédients : pain complet, œuf, avocat et tomates. Fais cuire l’œuf, écrase l’avocat avec un peu de citron et sers sur le pain grillé avec les tomates.</p></details></div>
                 </article>
                 <article class="recipe-card">
@@ -2142,7 +2142,7 @@
                   <div class="recipe-copy"><h3>Salade poulet &amp; légumes</h3><p>25 min · déjeuner · env. 440 kcal</p><details class="recipe-details"><summary>Voir la recette</summary><p>Ingrédients : poulet, salade, tomates, concombre, maïs et pain complet. Fais cuire le poulet à cœur, coupe les légumes et accompagne d’une vinaigrette légère.</p></details></div>
                 </article>
                 <article class="recipe-card">
-                  <img class="food-photo" src="assets/recipe-green-bowl.jpg" alt="Omelette aux légumes et aux épinards" loading="lazy">
+                  <img class="food-photo" src="assets/recipe-green-bowl.jpg" alt="Bowl de lentilles, épinards et légumes verts" loading="lazy">
                   <div class="recipe-copy"><h3>Bowl de légumes verts</h3><p>15 min · repas léger · env. 350 kcal</p><details class="recipe-details"><summary>Voir la recette</summary><p>Ingrédients : lentilles, épinards, concombre et citron. Réchauffe les lentilles, ajoute les légumes frais et assaisonne avec du citron et un filet d’huile d’olive.</p></details></div>
                 </article>
                 <article class="recipe-card">
